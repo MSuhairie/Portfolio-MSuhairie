@@ -252,12 +252,25 @@ const ring = document.querySelector('.cursor-ring');
 let mouseX = 0, mouseY = 0;
 let ringX  = 0, ringY  = 0;
 
+// Perangkat sentuh (HP/tablet) tidak butuh cursor custom
+const isTouch = window.matchMedia('(hover: none)').matches;
+if (isTouch) {
+  dot.style.display  = 'none';
+  ring.style.display = 'none';
+} else {
+  // Sembunyikan dulu sampai mouse pertama kali bergerak (hindari titik di pojok kiri atas)
+  dot.style.opacity  = '0';
+  ring.style.opacity = '0';
+}
+
 // Posisi dot langsung ikut mouse
 document.addEventListener('mousemove', (e) => {
   mouseX = e.clientX;
   mouseY = e.clientY;
   dot.style.left = mouseX + 'px';
   dot.style.top  = mouseY + 'px';
+  dot.style.opacity  = '1';
+  ring.style.opacity = '1';
 });
 
 // Ring ngikut dengan animasi smooth (lerp)
@@ -293,7 +306,13 @@ document.addEventListener('mouseenter', () => {
   ring.style.opacity = '1';
 });
 
+let lastTrail = 0;
 document.addEventListener('mousemove', (e) => {
+  // Batasi pembuatan partikel (tiap 40ms) & matikan di perangkat sentuh
+  const now = performance.now();
+  if (isTouch || now - lastTrail < 40) return;
+  lastTrail = now;
+
   const particle = document.createElement('div');
   particle.style.cssText = `
     position: fixed;
@@ -332,6 +351,21 @@ document.addEventListener('mousemove', (e) => {
 
   let progress = 0;
 
+  // Sembunyikan loader + hentikan animasi particles-nya (hemat CPU/baterai)
+  function hideLoader() {
+    if (loaderWrapper.classList.contains('hidden')) return;
+    loaderWrapper.classList.add('hidden');
+    document.body.style.overflow = 'auto';
+
+    setTimeout(() => {
+      const list = window.pJSDom;
+      if (Array.isArray(list)) {
+        list.forEach(p => p.pJS.fn.vendors.destroypJS());
+      }
+      loaderWrapper.remove();
+    }, 700); // tunggu fade-out selesai
+  }
+
   const interval = setInterval(() => {
     // Progress naik lebih cepat di awal, melambat di akhir
     if (progress < 70) {
@@ -350,11 +384,7 @@ document.addEventListener('mousemove', (e) => {
     // Selesai loading
     if (progress >= 100) {
       clearInterval(interval);
-      setTimeout(() => {
-        loaderWrapper.classList.add('hidden');
-        // Pastikan konten utama muncul
-        document.body.style.overflow = 'auto';
-      }, 500);
+      setTimeout(hideLoader, 500);
     }
   }, 60);
 
@@ -362,17 +392,14 @@ document.addEventListener('mousemove', (e) => {
   document.body.style.overflow = 'hidden';
 
   // Fallback: paksa hilang setelah 5 detik
-  setTimeout(() => {
-    loaderWrapper.classList.add('hidden');
-    document.body.style.overflow = 'auto';
-  }, 5000);
+  setTimeout(hideLoader, 5000);
 
   // ── TYPING EFFECT ──
 const typingTexts = [
   "Fullstack Developer",
   "Analyst Programmer",
   "Web Programmer",
-  "Software Enginner",
+  "Software Engineer",
   "IT Programmer",
   "IT Support",
   "Data Analyst",
@@ -421,7 +448,7 @@ function typeEffect() {
 setTimeout(typeEffect, 1500);
 
 // Particles khusus loading screen
-particlesJS('loader-particles', {
+if (typeof particlesJS !== 'undefined') particlesJS('loader-particles', {
   particles: {
     number: { value: 80, density: { enable: true, value_area: 800 } },
     color: { value: '#f5c518' },
@@ -465,4 +492,3 @@ const marqueeTrack = document.querySelector('.marquee-track');
 if (marqueeTrack) {
   marqueeTrack.innerHTML += marqueeTrack.innerHTML;
 }
-  

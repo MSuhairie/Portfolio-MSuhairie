@@ -2475,3 +2475,21 @@ body.light-mode .marquee-item span {
 body.light-mode .marquee-item:hover span {
   color: #e6a800;
 }
+
+/* ── PERBAIKAN HASIL REVIEW ── */
+
+/* Marquee: pakai margin (bukan gap) supaya loop -50% pas & tidak "loncat" */
+.marquee-track { gap: 0; }
+.marquee-item  { margin-right: 16px; }
+
+/* Perangkat sentuh: pakai cursor bawaan, cursor custom dimatikan */
+@media (hover: none) {
+  * { cursor: auto !important; }
+  .cursor-dot, .cursor-ring { display: none !important; }
+}
+
+/* Hormati pengaturan "reduce motion" di perangkat pengguna */
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track { animation: none; }
+  .loader-logo, .loader-content::after { animation: none; }
+}
