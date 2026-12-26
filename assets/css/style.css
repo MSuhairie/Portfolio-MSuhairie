@@ -3025,3 +3025,133 @@ body.light-mode .marquee-item:hover span {
   .js .skill-progress-fill { clip-path: none; transition: none; }
   .timeline-item::after, .timeline-item-title { transition: none; }
 }
+
+/* =====================================================
+   RESPONSIF (HP kecil sampai layar lebar)
+   ===================================================== */
+
+/* Chip timeline: tanggal tidak pernah terpotong, lokasi boleh turun baris */
+.timeline-list .timeline-chip {
+  align-items: flex-start;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.timeline-list .timeline-chip--nowrap {
+  align-items: center;
+  white-space: nowrap;
+}
+
+.timeline-chip ion-icon { margin-top: 1px; }
+.timeline-chip--nowrap ion-icon { margin-top: 0; }
+
+/* Stats: tiga kolom sama lebar, tidak melebar karena teks panjang */
+.stats-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.stats-label { overflow-wrap: anywhere; }
+
+/* Tablet ke atas: daftar skill jadi 2 kolom (halaman lebih pendek) */
+@media (min-width: 768px) {
+  .skills-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 26px 44px;
+  }
+
+  .skills-item:not(:last-child) { margin-bottom: 0; }
+}
+
+/* HP kecil */
+@media (max-width: 399px) {
+  .stats-list { gap: 8px; }
+  .stats-item { padding: 14px 4px; }
+  .stats-number { font-size: 24px; }
+  .stats-label { font-size: 11px; }
+}
+
+@media (max-width: 380px) {
+  .timeline .h3,
+  .section-head .skills-title { font-size: 18px; }
+
+  .timeline-item-title { font-size: 15px; }
+  .timeline-role { font-size: 14px; }
+
+  .timeline-list .timeline-chip {
+    padding: 3px 8px;
+    font-size: 11.5px;
+  }
+
+  .skills-list { padding: 20px 16px; }
+  .skill .title-wrapper .h5 { font-size: 14px; }
+}
+
+/* HP sangat kecil (<= 339px): stats jadi daftar baris supaya label panjang muat */
+@media (max-width: 339px) {
+  .stats-list { grid-template-columns: 1fr; }
+
+  .stats-item {
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: 14px;
+    padding: 12px 16px;
+  }
+
+  .stats-number { min-width: 2ch; font-size: 22px; }
+  .stats-label { font-size: var(--fs-7); }
+}
+
+/* =====================================================
+   SIDEBAR DESKTOP (>= 1250px): badge di foto, email muat 1 baris
+   ===================================================== */
+
+/* Badge versi foto disembunyikan di HP/tablet (di sana badge ada di samping jabatan) */
+.open-badge--avatar { display: none; }
+
+@media (min-width: 1250px) {
+  /* Sidebar sedikit lebih lebar supaya email tidak terpotong / turun baris */
+  .main-content { min-width: 72%; width: 72%; }
+  .sidebar { flex: 1 1 0%; min-width: 0; }
+  .sidebar-info { gap: 30px; }
+
+  /* Badge pindah ke tepi bawah foto profil */
+  .open-badge--inline { display: none; }
+
+  .avatar-box { position: relative; }
+  .avatar-box img { display: block; }
+
+  .open-badge--avatar {
+    display: inline-flex;
+    position: absolute;
+    left: 50%;
+    bottom: -13px;
+    transform: translateX(-50%);
+    z-index: 2;
+    padding: 5px 13px;
+    font-size: 12px;
+    font-weight: var(--fw-500);
+    color: hsl(140, 60%, 78%);
+    background: hsl(150, 38%, 15%);
+    border: 1px solid hsla(140, 55%, 55%, 0.55);
+    box-shadow: 0 0 0 4px var(--eerie-black-2), 0 6px 16px hsla(0, 0%, 0%, 0.4);
+  }
+
+  /* Kotak jabatan lebarnya tetap, tidak "bergoyang" saat teks diketik */
+  .info-content .title {
+    min-width: 175px !important;
+    justify-content: center;
+  }
+
+  /* Kolom kontak: ikon sedikit lebih ramping, teks dapat ruang lebih */
+  .contact-item { gap: 14px; }
+  .contacts-list .icon-box { width: 44px; height: 44px; }
+
+  .contact-info {
+    width: calc(100% - 58px);
+    max-width: calc(100% - 58px);
+  }
+
+  .contact-info .contact-link {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}

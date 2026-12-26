@@ -454,7 +454,7 @@ setTimeout(typeEffect, 1500);
 // Particles khusus loading screen
 if (typeof particlesJS !== 'undefined') particlesJS('loader-particles', {
   particles: {
-    number: { value: 80, density: { enable: true, value_area: 800 } },
+    number: { value: window.innerWidth < 600 ? 35 : 80, density: { enable: true, value_area: 800 } },
     color: { value: '#f5c518' },
     shape: { type: 'circle' },
     opacity: {
