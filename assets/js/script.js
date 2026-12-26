@@ -141,22 +141,25 @@ const navigationLinks = document.querySelectorAll("[data-nav-link]");
 const pages = document.querySelectorAll("[data-page]");
 
 // add event to all nav link
-for (let i = 0; i < navigationLinks.length; i++) {
-  navigationLinks[i].addEventListener("click", function () {
+navigationLinks.forEach(function (link) {
+  link.addEventListener("click", function () {
+    // nama halaman diambil dari data-target (bukan dari isi HTML tombol)
+    const target = this.dataset.target || this.textContent.trim().toLowerCase();
 
-    for (let i = 0; i < pages.length; i++) {
-      if (this.innerHTML.toLowerCase() === pages[i].dataset.page) {
-        pages[i].classList.add("active");
-        navigationLinks[i].classList.add("active");
-        window.scrollTo(0, 0);
-      } else {
-        pages[i].classList.remove("active");
-        navigationLinks[i].classList.remove("active");
-      }
-    }
+    pages.forEach(function (page) {
+      page.classList.toggle("active", page.dataset.page === target);
+    });
 
+    navigationLinks.forEach(function (l) {
+      const isActive = l === link;
+      l.classList.toggle("active", isActive);
+      if (isActive) l.setAttribute("aria-current", "page");
+      else l.removeAttribute("aria-current");
+    });
+
+    window.scrollTo(0, 0);
   });
-}
+});
 
 const modal      = document.getElementById('projectModal');
 const closeBtn   = document.getElementById('closeModal');
@@ -356,6 +359,7 @@ document.addEventListener('mousemove', (e) => {
     if (loaderWrapper.classList.contains('hidden')) return;
     loaderWrapper.classList.add('hidden');
     document.body.style.overflow = 'auto';
+    document.dispatchEvent(new Event('loader:done'));
 
     setTimeout(() => {
       const list = window.pJSDom;
@@ -492,3 +496,126 @@ const marqueeTrack = document.querySelector('.marquee-track');
 if (marqueeTrack) {
   marqueeTrack.innerHTML += marqueeTrack.innerHTML;
 }
+
+
+// ── STATS: angka dihitung otomatis dari isi halaman + animasi hitung naik ──
+(function initStats() {
+  const stats = document.querySelector('.stats');
+  if (!stats) return;
+
+  const totals = {
+    projects:     document.querySelectorAll('.project-item').length,
+    technologies: new Set([...document.querySelectorAll('.marquee-item img')].map(img => img.alt)).size,
+    certificates: document.querySelectorAll('.certificate .blog-post-item').length,
+  };
+
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const numbers = stats.querySelectorAll('[data-stat]');
+
+  // Pakai angka asli dari halaman (kalau 0, biarkan angka bawaan di HTML)
+  numbers.forEach(el => {
+    const total = totals[el.dataset.stat];
+    if (total) el.value = total;
+  });
+
+  const countUp = (el) => {
+    const end = Number(el.value) || 0;
+    if (reduceMotion || end === 0) { el.textContent = end; return; }
+
+    const duration = 900;
+    const start = performance.now();
+    el.textContent = 0;
+
+    const tick = (now) => {
+      const p = Math.min((now - start) / duration, 1);
+      el.textContent = Math.round(end * (1 - Math.pow(1 - p, 3))); // ease-out
+      if (p < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  };
+
+  const observer = new IntersectionObserver((entries, obs) => {
+    if (entries.some(e => e.isIntersecting)) {
+      numbers.forEach(countUp);
+      obs.disconnect(); // cukup sekali
+    }
+  }, { threshold: 0.4 });
+
+  // Mulai mengamati setelah loading screen selesai, supaya animasinya terlihat
+  const loader = document.getElementById('loaderWrapper');
+  if (loader && !loader.classList.contains('hidden')) {
+    document.addEventListener('loader:done', () => observer.observe(stats), { once: true });
+  } else {
+    observer.observe(stats);
+  }
+})();
+
+
+// ── DROPDOWN DOWNLOAD CV (pilih bahasa) ──
+(function initCvDropdown() {
+  const dropdown = document.querySelector('[data-cv-dropdown]');
+  if (!dropdown) return;
+
+  const toggle = dropdown.querySelector('[data-cv-toggle]');
+
+  const setOpen = (open) => {
+    dropdown.classList.toggle('open', open);
+    toggle.setAttribute('aria-expanded', String(open));
+  };
+
+  toggle.addEventListener('click', (e) => {
+    e.stopPropagation();
+    setOpen(!dropdown.classList.contains('open'));
+  });
+
+  // Klik di luar dropdown -> tutup
+  document.addEventListener('click', (e) => {
+    if (!dropdown.contains(e.target)) setOpen(false);
+  });
+
+  // Pilih bahasa -> menu tertutup (file terbuka di tab baru)
+  dropdown.querySelectorAll('.cv-menu a').forEach(a => {
+    a.addEventListener('click', () => setOpen(false));
+  });
+
+  // Escape -> tutup, fokus kembali ke tombol
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && dropdown.classList.contains('open')) {
+      setOpen(false);
+      toggle.focus();
+    }
+  });
+
+  // Pindah halaman (About -> Resume dst) -> tutup
+  document.querySelectorAll('[data-nav-link]').forEach(btn => {
+    btn.addEventListener('click', () => setOpen(false));
+  });
+})();
+
+
+// ── RESUME: bar skill terisi saat terlihat di layar ──
+(function initSkillBars() {
+  const items = document.querySelectorAll('.skills-item');
+  if (!items.length) return;
+
+  // Tanpa IntersectionObserver: langsung tampilkan penuh
+  if (!('IntersectionObserver' in window)) {
+    items.forEach(el => el.classList.add('is-visible'));
+    return;
+  }
+
+  document.documentElement.classList.add('js'); // CSS animasi hanya aktif kalau JS jalan
+
+  const observer = new IntersectionObserver((entries, obs) => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add('is-visible');
+      obs.unobserve(entry.target);
+    });
+  }, { threshold: 0.3 });
+
+  items.forEach((el, i) => {
+    el.style.setProperty('--d', (i % 6) * 70 + 'ms'); // muncul bergantian
+    observer.observe(el);
+  });
+})();

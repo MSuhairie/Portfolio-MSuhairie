@@ -5,9 +5,29 @@
   <meta charset="UTF-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Portfolio - M. Suhairie</title>
-  <meta name="title" content="Portfolio M. Suhairie">
-  <meta name="description" content="Website Portfolio M. Suhairie">
+  <title>M. Suhairie | Fullstack Developer &amp; Data Analyst</title>
+  <meta name="title" content="M. Suhairie | Fullstack Developer &amp; Data Analyst">
+  <meta name="description" content="Portfolio of M. Suhairie, a full-stack developer and data analyst based in Padang, Indonesia. Experienced with PHP, Laravel, Golang, Spring Boot, Power BI and Looker Studio.">
+  <meta name="theme-color" content="#0f0f0f">
+  <link rel="canonical" href="https://portfolio-msuhairie.vercel.app/">
+
+  <!-- Open Graph: preview saat link dibagikan di WhatsApp, LinkedIn, Facebook, dll -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="M. Suhairie">
+  <meta property="og:title" content="M. Suhairie | Fullstack Developer &amp; Data Analyst">
+  <meta property="og:description" content="Full-stack web development, data processing and dashboard reporting. See my projects, skills and certificates.">
+  <meta property="og:url" content="https://portfolio-msuhairie.vercel.app/">
+  <meta property="og:image" content="https://portfolio-msuhairie.vercel.app/assets/images/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="M. Suhairie, Fullstack Developer and Data Analyst">
+  <meta property="og:locale" content="en_US">
+
+  <!-- Twitter / X -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="M. Suhairie | Fullstack Developer &amp; Data Analyst">
+  <meta name="twitter:description" content="Full-stack web development, data processing and dashboard reporting.">
+  <meta name="twitter:image" content="https://portfolio-msuhairie.vercel.app/assets/images/og-image.jpg">
   <link rel="shortcut icon" href="./assets/images/logo.ico" type="image/x-icon">
   <link rel="stylesheet" href="./assets/css/style.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -58,7 +78,7 @@
       
       <!-- Logo / Inisial -->
       <div class="loader-logo">
-        <img src="./assets/images/coding-logo.png" alt="Logo">
+        <img src="./assets/images/coding-logo.webp" alt="Logo">
       </div>
       
       <!-- Nama -->
@@ -81,12 +101,16 @@
     <aside class="sidebar" data-sidebar>
       <div class="sidebar-info">
         <figure class="avatar-box">
-          <img src="./assets/images/Frame7.jfif" alt="M. Suhairie" width="80" style="border-radius: 20%;">
+          <img src="./assets/images/Frame7.jpg" alt="M. Suhairie" width="80" style="border-radius: 20%;">
         </figure>
         <div class="info-content">
           <h1 class="name" title="M. Suhairie">M. SUHAIRIE</h1>
           <!-- <p class="title">Fullstack Developer</p> -->
-           <p class="title"><span id="typingText"></span><span class="typing-cursor">|</span></p>
+          <div class="title-row">
+            <p class="title"><span id="typingText"></span><span class="typing-cursor">|</span></p>
+            <!-- Hapus blok <p class="open-badge"> ini kalau sedang tidak mencari kerja -->
+            <p class="open-badge"><span class="open-dot" aria-hidden="true"></span>Open to work</p>
+          </div>
         </div>
         <button class="info_more-btn" data-sidebar-btn>
           <span>Show Contacts</span>
@@ -103,7 +127,7 @@
             </div>
             <div class="contact-info">
               <p class="contact-title">Email</p>
-              <a href="mailto:msuhairie255@gmail.com" class="contact-link"  target='_blank'>msuhairie255@gmail.com</a>
+              <a href="mailto:msuhairie255@gmail.com" class="contact-link"  target='_blank'>msuhairie255@<wbr>gmail.com</a>
             </div>
           </li>
 
@@ -147,25 +171,25 @@
           </li> -->
 
           <li class="social-item">
-            <a href="https://www.linkedin.com/in/msuhairie" class="social-link"  target='_blank'>
+            <a href="https://www.linkedin.com/in/msuhairie" class="social-link" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn">
               <ion-icon name="logo-linkedin"></ion-icon>
             </a>
           </li>
 
           <li class="social-item">
-            <a href="https://instagram.com/m_suhairie69" class="social-link"  target='_blank'>
+            <a href="https://instagram.com/m_suhairie69" class="social-link" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram">
               <ion-icon name="logo-instagram"></ion-icon>
             </a>
           </li>
 
           <li class="social-item">
-            <a href="https://github.com/MSuhairie" class="social-link"  target='_blank'>
+            <a href="https://github.com/MSuhairie" class="social-link" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
               <ion-icon name="logo-github"></ion-icon>
             </a>
           </li>
 
           <li class="social-item">
-            <a href="https://gitlab.com/msuhairie" class="social-link"  target='_blank'>
+            <a href="https://gitlab.com/msuhairie" class="social-link" target="_blank" rel="noopener noreferrer" aria-label="GitLab" title="GitLab">
               <ion-icon name="logo-gitlab"></ion-icon>
             </a>
           </li>
@@ -177,19 +201,31 @@
       <nav class="navbar">
         <ul class="navbar-list">
           <li class="navbar-item">
-            <button class="navbar-link  active" data-nav-link>About</button>
+            <button class="navbar-link active" data-nav-link data-target="about" aria-current="page">
+              <ion-icon name="person-outline" aria-hidden="true"></ion-icon>
+              <span>About</span>
+            </button>
           </li>
 
           <li class="navbar-item">
-            <button class="navbar-link" data-nav-link>Resume</button>
+            <button class="navbar-link" data-nav-link data-target="resume">
+              <ion-icon name="document-text-outline" aria-hidden="true"></ion-icon>
+              <span>Resume</span>
+            </button>
           </li>
 
           <li class="navbar-item">
-            <button class="navbar-link" data-nav-link>Project</button>
+            <button class="navbar-link" data-nav-link data-target="project">
+              <ion-icon name="briefcase-outline" aria-hidden="true"></ion-icon>
+              <span>Project</span>
+            </button>
           </li>
 
           <li class="navbar-item">
-            <button class="navbar-link" data-nav-link>Certificate</button>
+            <button class="navbar-link" data-nav-link data-target="certificate">
+              <ion-icon name="ribbon-outline" aria-hidden="true"></ion-icon>
+              <span>Certificate</span>
+            </button>
           </li>
 
           <!-- <li class="navbar-item">
@@ -210,12 +246,28 @@
           </p>
 
           <div class="btn-row">
-            <a href="assets/file/CV M. SUHAIRIE.pdf" target="_blank">
-              <button class="form-btn">
+            <!-- Download CV: pilih bahasa -->
+            <div class="cv-dropdown btn-cv" data-cv-dropdown>
+              <button type="button" class="form-btn" aria-haspopup="true" aria-expanded="false" data-cv-toggle>
                 <ion-icon name="download-outline"></ion-icon>
                 <span>Download CV</span>
+                <ion-icon name="chevron-down-outline" class="cv-chevron"></ion-icon>
               </button>
-            </a>
+              <ul class="cv-menu" role="menu">
+                <li role="none">
+                  <a role="menuitem" href="assets/file/CV-M.%20SUHAIRIE.pdf" target="_blank" rel="noopener">
+                    <span class="cv-lang">English</span>
+                    <span class="cv-code">EN</span>
+                  </a>
+                </li>
+                <li role="none">
+                  <a role="menuitem" href="assets/file/CV%20M.%20SUHAIRIE.pdf" target="_blank" rel="noopener">
+                    <span class="cv-lang">Bahasa Indonesia</span>
+                    <span class="cv-code">ID</span>
+                  </a>
+                </li>
+              </ul>
+            </div>
 
             <a href="https://drive.google.com/file/d/1PB0Svb5DgeXR3pb4NyIFUrTp0EsjWmNu/view?usp=sharing" target="_blank">
               <button class="form-btn">
@@ -370,7 +422,7 @@
           <div class="marquee-wrapper">
             <div class="marquee-track">
 
-              <div class="marquee-item">
+              <div class="marquee-item is-mid">
                 <img src="./assets/images/php.png" alt="PHP">
                 <span>PHP</span>
               </div>
@@ -420,12 +472,12 @@
                 <span>TypeScript</span>
               </div>
 
-              <div class="marquee-item">
+              <div class="marquee-item is-dark">
                 <img src="./assets/images/mysql.png" alt="MySQL">
                 <span>MySQL</span>
               </div>
 
-              <div class="marquee-item">
+              <div class="marquee-item is-dark">
                 <img src="./assets/images/postgresql.png" alt="PostgreSQL">
                 <span>PostgreSQL</span>
               </div>
@@ -465,6 +517,24 @@
 
         </section>
 
+        <!-- stats: angka dihitung otomatis oleh script.js dari isi halaman -->
+        <section class="stats" aria-label="Portfolio summary">
+          <ul class="stats-list">
+            <li class="stats-item">
+              <data class="stats-number" data-stat="projects" value="12">12</data>
+              <span class="stats-label">Projects</span>
+            </li>
+            <li class="stats-item">
+              <data class="stats-number" data-stat="technologies" value="18">18</data>
+              <span class="stats-label">Technologies</span>
+            </li>
+            <li class="stats-item">
+              <data class="stats-number" data-stat="certificates" value="3">3</data>
+              <span class="stats-label">Certificates</span>
+            </li>
+          </ul>
+        </section>
+
       </article>
       <!-- # END ABOUT -->
 
@@ -483,19 +553,23 @@
 
           <ol class="timeline-list">
             <li class="timeline-item">
-              <h4 class="h4 timeline-item-title">Universitas Putra Indonesia Yptk Padang <font color="grey">- Kota Padang, Indonesia</font></h4>
-              <span>Jun 2019 — Feb 2023</span>
-              <p class="timeline-text">
-               S1 Information Systems, Faculty of Computer Science (IPK: 3.70/4.00)
-              </p>
+              <h4 class="h4 timeline-item-title">Universitas Putra Indonesia YPTK Padang</h4>
+              <p class="timeline-role">S1 Information Systems</p>
+              <div class="timeline-meta">
+                <span class="timeline-chip"><ion-icon name="calendar-outline" aria-hidden="true"></ion-icon>Jun 2019 – Feb 2023</span>
+                <span class="timeline-chip"><ion-icon name="location-outline" aria-hidden="true"></ion-icon>Kota Padang, Indonesia</span>
+                <span class="timeline-chip"><ion-icon name="star-outline" aria-hidden="true"></ion-icon>GPA 3.70 / 4.00</span>
+              </div>
+              <p class="timeline-text">Faculty of Computer Science</p>
             </li>
 
             <li class="timeline-item">
-              <h4 class="h4 timeline-item-title">SMK Negeri 1 Painan <font color="grey">- Kabupaten Pesisir Selatan, Indonesia</font></h4>
-              <span>Jul 2016 — Mei 2019</span>
-              <p class="timeline-text">
-                Computer network Engineering
-              </p>
+              <h4 class="h4 timeline-item-title">SMK Negeri 1 Painan</h4>
+              <p class="timeline-role">Computer Network Engineering</p>
+              <div class="timeline-meta">
+                <span class="timeline-chip"><ion-icon name="calendar-outline" aria-hidden="true"></ion-icon>Jul 2016 – May 2019</span>
+                <span class="timeline-chip"><ion-icon name="location-outline" aria-hidden="true"></ion-icon>Kabupaten Pesisir Selatan, Indonesia</span>
+              </div>
             </li>
           </ol>
         </section>
@@ -510,38 +584,57 @@
 
           <ol class="timeline-list">
             <li class="timeline-item">
-              <h4 class="h4 timeline-item-title">PT. Jasamedika Saranatama (Contract) <font color="grey">- Padang, Indonesia</font></h4>
-              <span>Apr 2024 - Mar 2026</span>
-              <p class="timeline-text">Position : Analyst Programmer</p>
-            </li>
-            <li class="timeline-item">
-              <h4 class="h4 timeline-item-title">Cv. Mediatama Web Indonesia (Contract) <font color="grey">- Padang, Indonesia</font></h4>
-              <span>Sep 2023 - Apr 2024</span>
-              <p class="timeline-text">Position : Web Programmer</p>
+              <h4 class="h4 timeline-item-title">PT. Jasamedika Saranatama <span class="timeline-pill">Contract</span></h4>
+              <p class="timeline-role">Analyst Programmer</p>
+              <div class="timeline-meta">
+                <span class="timeline-chip"><ion-icon name="calendar-outline" aria-hidden="true"></ion-icon>Apr 2024 – Mar 2026</span>
+                <span class="timeline-chip"><ion-icon name="location-outline" aria-hidden="true"></ion-icon>Padang, Indonesia</span>
+              </div>
             </li>
 
             <li class="timeline-item">
-              <h4 class="h4 timeline-item-title">Dinas BPVP Padang Kemnaker (Internship) <font color="grey">- Padang, Indonesia</font></h4>
-              <span>Aug 2023 - Sep 2023</span>
-              <p class="timeline-text">Position : Web Programmer</p>
+              <h4 class="h4 timeline-item-title">CV. Mediatama Web Indonesia <span class="timeline-pill">Contract</span></h4>
+              <p class="timeline-role">Web Programmer</p>
+              <div class="timeline-meta">
+                <span class="timeline-chip"><ion-icon name="calendar-outline" aria-hidden="true"></ion-icon>Sep 2023 – Apr 2024</span>
+                <span class="timeline-chip"><ion-icon name="location-outline" aria-hidden="true"></ion-icon>Padang, Indonesia</span>
+              </div>
             </li>
 
             <li class="timeline-item">
-              <h4 class="h4 timeline-item-title">Cv. Mediatama Web Indonesia x Dinas Kemnaker (Training) <font color="grey">- Padang, Indonesia</font></h4>
-              <span>Jul 2023 - Aug 2023</span>
-              <p class="timeline-text">Position : Web Programmer</p>
+              <h4 class="h4 timeline-item-title">Dinas BPVP Padang Kemnaker <span class="timeline-pill">Internship</span></h4>
+              <p class="timeline-role">Web Programmer</p>
+              <div class="timeline-meta">
+                <span class="timeline-chip"><ion-icon name="calendar-outline" aria-hidden="true"></ion-icon>Aug 2023 – Sep 2023</span>
+                <span class="timeline-chip"><ion-icon name="location-outline" aria-hidden="true"></ion-icon>Padang, Indonesia</span>
+              </div>
             </li>
 
             <li class="timeline-item">
-              <h4 class="h4 timeline-item-title">Klinik Mitra Sandona (Internship) <font color="grey">- Padang, Indonesia</font></h4>
-              <span>Jul 2022 — Jan 2023</span>
-              <p class="timeline-text">Position : IT Programmer</p>
+              <h4 class="h4 timeline-item-title">CV. Mediatama Web Indonesia x Dinas Kemnaker <span class="timeline-pill">Training</span></h4>
+              <p class="timeline-role">Web Programmer</p>
+              <div class="timeline-meta">
+                <span class="timeline-chip"><ion-icon name="calendar-outline" aria-hidden="true"></ion-icon>Jul 2023 – Aug 2023</span>
+                <span class="timeline-chip"><ion-icon name="location-outline" aria-hidden="true"></ion-icon>Padang, Indonesia</span>
+              </div>
             </li>
 
             <li class="timeline-item">
-              <h4 class="h4 timeline-item-title">Dinas Kementrian Komunikasi dan Digital (Internship) <font color="grey">- Kabupaten Pesisir Selatan, Indonesia</font></h4>
-              <span>Mar 2018 — Jun 2018</span>
-              <p class="timeline-text">Position : IT Support</p>
+              <h4 class="h4 timeline-item-title">Klinik Mitra Sandona <span class="timeline-pill">Internship</span></h4>
+              <p class="timeline-role">IT Programmer</p>
+              <div class="timeline-meta">
+                <span class="timeline-chip"><ion-icon name="calendar-outline" aria-hidden="true"></ion-icon>Jul 2022 – Jan 2023</span>
+                <span class="timeline-chip"><ion-icon name="location-outline" aria-hidden="true"></ion-icon>Padang, Indonesia</span>
+              </div>
+            </li>
+
+            <li class="timeline-item">
+              <h4 class="h4 timeline-item-title">Dinas Kementerian Komunikasi dan Digital <span class="timeline-pill">Internship</span></h4>
+              <p class="timeline-role">IT Support</p>
+              <div class="timeline-meta">
+                <span class="timeline-chip"><ion-icon name="calendar-outline" aria-hidden="true"></ion-icon>Mar 2018 – Jun 2018</span>
+                <span class="timeline-chip"><ion-icon name="location-outline" aria-hidden="true"></ion-icon>Kabupaten Pesisir Selatan, Indonesia</span>
+              </div>
             </li>
           </ol>
         </section>
@@ -549,15 +642,19 @@
         <section class="timeline">
           <div class="title-wrapper">
             <div class="icon-box">
-              <ion-icon name="book-outline"></ion-icon>
+              <ion-icon name="people-outline"></ion-icon>
             </div>
             <h3 class="h3">Organizational Experience</h3>
           </div>
+
           <ol class="timeline-list">
             <li class="timeline-item">
-              <h4 class="h4 timeline-item-title">UKM-IT Cybernetix <font color="grey">- Universitas Putra Indonesia Yptk Padang, Indonesia</font></h4>
-              <span>Nov 2019 — Jun 2022</span>
-              <h4 style="color: white;">Staff Infokom</h4>
+              <h4 class="h4 timeline-item-title">UKM-IT Cybernetix</h4>
+              <p class="timeline-role">Staff Infokom</p>
+              <div class="timeline-meta">
+                <span class="timeline-chip"><ion-icon name="calendar-outline" aria-hidden="true"></ion-icon>Nov 2019 – Jun 2022</span>
+                <span class="timeline-chip"><ion-icon name="business-outline" aria-hidden="true"></ion-icon>Universitas Putra Indonesia YPTK Padang, Indonesia</span>
+              </div>
               <!-- <p class="timeline-text" align="justify">
                 • Coordinate and implement the preparation of activity programs<br>
                 • Design and compile official letters and event activity proposals<br>
@@ -568,57 +665,6 @@
                 • Collaborate with the team in the development and resolution of technical problems to ensure smooth IT
                 operations in the organization's environment.
               </p> -->
-            </li>
-          </ol>
-        </section>
-
-        <section class="timeline">
-          <div class="title-wrapper">
-            <div class="icon-box">
-              <ion-icon name="code-slash-outline"></ion-icon>
-            </div>
-            <h3 class="h3">Project</h3>
-          </div>
-
-          <ol class="timeline-list">
-            <li class="timeline-item">
-              <h4 class="h4 timeline-item-title">PHP Programming Language Web Programmer Project</h4>
-              <p class="timeline-text" align="justify">
-                • Designing a Doctor's Practice Website: patient registration system, filling in medical assessments, drug management, and cashier (PHP Native & AJAX)<br>
-                • Designing a Drug Sales Website for Pharmacies: including stock management, sales transactions, and reports (PHP Native & AJAX)<br>
-                • Designing a Website and Android Application for PT. Marijaya Sales Bills (Laravel and Rest API)<br>
-                • Designing a Baznas Padang City Website (PHP Native and Bootstrap)<br>
-                • Designing a Website for the Education and Culture Office of Tanah Datar Regency (Laravel and Tailwind).<br>
-                • Designing a Website for the Faculty of Islamic Business Economics, Imam Bonjol State Islamic University (Laravel and Tailwind).<br>
-                • Designing an Archive and Guest Book Website for SMKN 2 Padang (Laravel).<br>
-                • Designing a Student Assessment Website for Padang State University (Laravel).<br>
-                • Designing a Website for the ATI Padang Polytechnic (Laravel and Rest API).<br>
-                • Designing a Downstream-Research Website for Andalas University (Laravel and Tailwind).<br>
-                • Designing the BPVP Padang Kemnaker Website (PHP Native and Bootstrap).
-              </p> 
-            </li>
-          </ol>
-        </section>
-
-        <section class="timeline">
-          <div class="title-wrapper">
-            <div class="icon-box">
-              <ion-icon name="ribbon-outline"></ion-icon>
-            </div>
-            <h3 class="h3">Achievement</h3>
-          </div>
-
-          <ol class="timeline-list">
-            <li class="timeline-item">
-              <h4 class="h4 timeline-item-title">Scholarship Information System Class Champion <font color="grey">- Universitas Putra Indonesia Yptk Padang, Indonesia</font></h4>
-              <span>Mar 2020 – Feb 2022</span>
-              <p class="timeline-text" align="justify">
-                • Student Ranked 1st with the Highest GPA Semester 5 of 2021/2022.<br>
-                • Student Ranked 1st with the Highest GPA Semester 4 of 2021/2022.<br>
-                • Student Ranked 3rd with the Highest GPA Semester 3 of 2020/2021.<br>
-                • Student Ranked 1st with the Highest GPA Semester 2 of 2020/2021.<br>
-                • Student Ranked 3rd with the Highest GPA Semester 1 of 2019/2020.
-              </p>
             </li>
           </ol>
         </section>
@@ -644,12 +690,17 @@
         </section> -->
 
         <section class="skill">
-          <h3 class="h3 skills-title">Language</h3>
+          <div class="section-head">
+            <div class="icon-box">
+              <ion-icon name="language-outline"></ion-icon>
+            </div>
+            <h3 class="h3 skills-title">Language</h3>
+          </div>
           <ul class="skills-list content-card">
             <li class="skills-item">
               <div class="title-wrapper">
                 <h5 class="h5">Bahasa Indonesia</h5>
-                <data value="80">100%</data>
+                <data value="100">100%</data>
               </div>
               <div class="skill-progress-bg">
                 <div class="skill-progress-fill" style="width: 100%;"></div>
@@ -658,8 +709,8 @@
 
             <li class="skills-item">
               <div class="title-wrapper">
-                <h5 class="h5">Bahasa English</h5>
-                <data value="70">90%</data>
+                <h5 class="h5">English</h5>
+                <data value="90">90%</data>
               </div>
               <div class="skill-progress-bg">
                 <div class="skill-progress-fill" style="width: 90%;"></div>
@@ -668,16 +719,20 @@
           </ul>
         </section>
 
-        <br>
-
         <section class="skill">
-          <h3 class="h3 skills-title">My skills</h3>
+          <div class="section-head">
+            <div class="icon-box">
+              <ion-icon name="construct-outline"></ion-icon>
+            </div>
+            <h3 class="h3 skills-title">My skills</h3>
+          </div>
           <ul class="skills-list content-card">
             <li class="skills-item">
               <div class="title-wrapper">
-                <h5 class="h5">Backend : PHP (Native, CodeIgniter, Laravel), Node Js, TypeScript, Java (Spring Boot), Golang (Gin Framework)</h5>
+                <h5 class="h5">Backend</h5>
                 <data value="99">99%</data>
               </div>
+              <p class="skill-detail">PHP (Native, CodeIgniter, Laravel), Node Js, TypeScript, Java (Spring Boot), Golang (Gin Framework)</p>
               <div class="skill-progress-bg">
                 <div class="skill-progress-fill" style="width: 99%;"></div>
               </div>
@@ -685,9 +740,10 @@
 
             <li class="skills-item">
               <div class="title-wrapper">
-                <h5 class="h5">Frontend : Angular JS, Vue JS, Bootstrap, Tailwind CSS, AJAX</h5>
+                <h5 class="h5">Frontend</h5>
                 <data value="95">95%</data>
               </div>
+              <p class="skill-detail">Angular JS, Vue JS, Bootstrap, Tailwind CSS, AJAX</p>
               <div class="skill-progress-bg">
                 <div class="skill-progress-fill" style="width: 95%;"></div>
               </div>
@@ -695,9 +751,10 @@
 
             <li class="skills-item">
               <div class="title-wrapper">
-                <h5 class="h5">Database : MySQL and PostgreSQL, Query SQL, Database Design, relationships between tables</h5>
-                <data value="50">100%</data>
+                <h5 class="h5">Database</h5>
+                <data value="100">100%</data>
               </div>
+              <p class="skill-detail">MySQL and PostgreSQL, Query SQL, Database Design, relationships between tables</p>
               <div class="skill-progress-bg">
                 <div class="skill-progress-fill" style="width: 100%;"></div>
               </div>
@@ -705,9 +762,10 @@
 
             <li class="skills-item">
               <div class="title-wrapper">
-                <h5 class="h5">API & Authentication : RESTful API, JWT (JSON Web Token), Postman</h5>
-                <data value="50">100%</data>
+                <h5 class="h5">API & Authentication</h5>
+                <data value="100">100%</data>
               </div>
+              <p class="skill-detail">RESTful API, JWT (JSON Web Token), Postman</p>
               <div class="skill-progress-bg">
                 <div class="skill-progress-fill" style="width: 100%;"></div>
               </div>
@@ -715,9 +773,10 @@
 
             <li class="skills-item">
               <div class="title-wrapper">
-                <h5 class="h5">Version Control & Collaboration : Git, GitHub, GitLab</h5>
-                <data value="50">100%</data>
+                <h5 class="h5">Version Control & Collaboration</h5>
+                <data value="100">100%</data>
               </div>
+              <p class="skill-detail">Git, GitHub, GitLab</p>
               <div class="skill-progress-bg">
                 <div class="skill-progress-fill" style="width: 100%;"></div>
               </div>
@@ -725,9 +784,10 @@
 
             <li class="skills-item">
               <div class="title-wrapper">
-                <h5 class="h5">Supporting Tools : Postman, Visual Studio Code, Power BI dan Looker Studio</h5>
-                <data value="50">100%</data>
+                <h5 class="h5">Supporting Tools</h5>
+                <data value="100">100%</data>
               </div>
+              <p class="skill-detail">Postman, Visual Studio Code, Power BI and Looker Studio</p>
               <div class="skill-progress-bg">
                 <div class="skill-progress-fill" style="width: 100%;"></div>
               </div>
@@ -735,9 +795,10 @@
 
             <li class="skills-item">
               <div class="title-wrapper">
-                <h5 class="h5">DevOps & Deployment : Docker, cPanel, FTP, VPS Deployment, Shared Hosting</h5>
-                <data value="50">100%</data>
+                <h5 class="h5">DevOps & Deployment</h5>
+                <data value="100">100%</data>
               </div>
+              <p class="skill-detail">Docker, cPanel, FTP, VPS Deployment, Shared Hosting</p>
               <div class="skill-progress-bg">
                 <div class="skill-progress-fill" style="width: 100%;"></div>
               </div>
@@ -745,9 +806,10 @@
 
             <li class="skills-item">
               <div class="title-wrapper">
-                <h5 class="h5">Microsoft Office : Word, Excel, PowerPoint</h5>
-                <data value="80">100%</data>
+                <h5 class="h5">Microsoft Office</h5>
+                <data value="100">100%</data>
               </div>
+              <p class="skill-detail">Word, Excel, PowerPoint</p>
               <div class="skill-progress-bg">
                 <div class="skill-progress-fill" style="width: 100%;"></div>
               </div>
@@ -755,9 +817,10 @@
 
             <li class="skills-item">
               <div class="title-wrapper">
-                <h5 class="h5">Design & UI/UX : CorelDRAW X7, Figma, Canva</h5>
-                <data value="70">90%</data>
+                <h5 class="h5">Design & UI/UX</h5>
+                <data value="90">90%</data>
               </div>
+              <p class="skill-detail">CorelDRAW X7, Figma, Canva</p>
               <div class="skill-progress-bg">
                 <div class="skill-progress-fill" style="width: 90%;"></div>
               </div>
@@ -765,9 +828,10 @@
 
             <li class="skills-item">
               <div class="title-wrapper">
-                <h5 class="h5">Networking & Infrastructure: Installation, configuration, and troubleshooting of LAN and Wi-Fi networks, including basic cabling and network device management.</h5>
-                <data value="70">90%</data>
+                <h5 class="h5">Networking & Infrastructure</h5>
+                <data value="90">90%</data>
               </div>
+              <p class="skill-detail">Installation, configuration, and troubleshooting of LAN and Wi-Fi networks, including basic cabling and network device management.</p>
               <div class="skill-progress-bg">
                 <div class="skill-progress-fill" style="width: 90%;"></div>
               </div>
@@ -775,9 +839,10 @@
 
             <li class="skills-item">
               <div class="title-wrapper">
-                <h5 class="h5">Hardware & IT Support: Computer and printer troubleshooting, operating system reinstallation, and hardware maintenance to ensure seamless daily business operations.</h5>
-                <data value="70">90%</data>
+                <h5 class="h5">Hardware & IT Support</h5>
+                <data value="90">90%</data>
               </div>
+              <p class="skill-detail">Computer and printer troubleshooting, operating system reinstallation, and hardware maintenance to ensure seamless daily business operations.</p>
               <div class="skill-progress-bg">
                 <div class="skill-progress-fill" style="width: 90%;"></div>
               </div>
@@ -835,14 +900,14 @@
             <li class="project-item active" data-filter-item data-category="php native"
               data-title="Website BPVP Padang Kemnaker (PHP Native dan Bootstrap)"
               data-category-label="PHP Native"
-              data-imgs="./assets/images/2.PNG"
+              data-imgs="./assets/images/bpvp-padang.webp"
               data-desc="Website resmi BPVP Padang Kemnaker yang dibangun menggunakan PHP Native dan Bootstrap.">
               <a>
                 <figure class="project-img">
                   <div class="project-item-icon-box">
                     <ion-icon name="eye-outline"></ion-icon>
                   </div>
-                  <img src="./assets/images/2.PNG" alt="finance" loading="lazy">
+                  <img src="./assets/images/bpvp-padang.webp" alt="finance" loading="lazy">
                 </figure>
                 <h3 class="project-title">Website BPVP Padang Kemnaker (PHP Native dan Bootstrap).</h3>
                 <p class="project-category">PHP Native</p>
@@ -852,14 +917,14 @@
             <li class="project-item active" data-filter-item data-category="laravel"
               data-title="Website Hilirisasi-Riset Universitas Andalas (Laravel dan Tailwind)"
               data-category-label="PHP (Laravel)"
-              data-imgs="./assets/images/1.PNG"
+              data-imgs="./assets/images/unand-hilirisasi.webp"
               data-desc="Website resmi Hilirisasi-Riset Universitas Andalas yang dibangun menggunakan Laravel dan Tailwind.">
               <a>
                 <figure class="project-img">
                   <div class="project-item-icon-box">
                     <ion-icon name="eye-outline"></ion-icon>
                   </div>
-                  <img src="./assets/images/1.PNG" alt="orizon" loading="lazy">
+                  <img src="./assets/images/unand-hilirisasi.webp" alt="orizon" loading="lazy">
                 </figure>
                 <h3 class="project-title">Website Hilirisasi-Riset Universitas Andalas (Laravel dan Tailwind)</h3>
                 <p class="project-category">PHP (Laravel)</p>
@@ -869,12 +934,12 @@
             <li class="project-item active" data-filter-item data-category="laravel"
                 data-title="Website Politeknik ATI Padang (Laravel dan Rest API)"
                 data-category-label="PHP (Laravel)"
-                data-imgs="./assets/images/7.PNG"
+                data-imgs="./assets/images/poltek-ati-padang.webp"
                 data-desc="Website resmi Politeknik ATI Padang yang dibangun menggunakan Laravel dan Rest API.">
               <a>
                 <figure class="project-img">
                   <div class="project-item-icon-box"><ion-icon name="eye-outline"></ion-icon></div>
-                  <img src="./assets/images/7.PNG" alt="orizon" loading="lazy">
+                  <img src="./assets/images/poltek-ati-padang.webp" alt="orizon" loading="lazy">
                 </figure>
                 <h3 class="project-title">Website Politeknik ATI Padang (Laravel dan Rest API)</h3>
                 <p class="project-category">PHP (Laravel)</p>
@@ -899,12 +964,12 @@
             <li class="project-item active" data-filter-item data-category="laravel"
                 data-title="Website Arsip dan Buku Tamu SMKN 2 Padang (Laravel)"
                 data-category-label="PHP (Laravel)"
-                data-imgs="./assets/images/5.PNG"
+                data-imgs="./assets/images/smkn2-arsip-buku-tamu.webp"
                 data-desc="Sistem arsip digital dan buku tamu online untuk SMKN 2 Padang berbasis Laravel.">
               <a>
                 <figure class="project-img">
                   <div class="project-item-icon-box"><ion-icon name="eye-outline"></ion-icon></div>
-                  <img src="./assets/images/5.PNG" alt="orizon" loading="lazy">
+                  <img src="./assets/images/smkn2-arsip-buku-tamu.webp" alt="orizon" loading="lazy">
                 </figure>
                 <h3 class="project-title">Website Arsip dan Buku Tamu SMKN 2 Padang (Laravel)</h3>
                 <p class="project-category">PHP (Laravel)</p>
@@ -914,12 +979,12 @@
             <li class="project-item active" data-filter-item data-category="laravel"
                 data-title="Website Fakultas Ekonomi Bisnis Islam UIN Imam Bonjol (Laravel dan Tailwind)"
                 data-category-label="PHP (Laravel)"
-                data-imgs="./assets/images/3.PNG"
+                data-imgs="./assets/images/febi-uin-imam-bonjol.webp"
                 data-desc="Website resmi Fakultas Ekonomi Bisnis Islam UIN Imam Bonjol Padang menggunakan Laravel dan Tailwind CSS.">
               <a>
                 <figure class="project-img">
                   <div class="project-item-icon-box"><ion-icon name="eye-outline"></ion-icon></div>
-                  <img src="./assets/images/3.PNG" alt="orizon" loading="lazy">
+                  <img src="./assets/images/febi-uin-imam-bonjol.webp" alt="orizon" loading="lazy">
                 </figure>
                 <h3 class="project-title">Website Falkutas Ekonomi Bisnis Islam Universitas Islam Negeri Imam Bonjol (Laravel dan Tailwind)</h3>
                 <p class="project-category">PHP (Laravel)</p>
@@ -929,12 +994,12 @@
             <li class="project-item active" data-filter-item data-category="laravel"
                 data-title="Website Dinas Pendidikan dan Kebudayaan Kabupaten Tanah Datar (Laravel dan Tailwind)"
                 data-category-label="PHP (Laravel)"
-                data-imgs="./assets/images/4.PNG"
+                data-imgs="./assets/images/disdik-tanah-datar.webp"
                 data-desc="Website resmi Dinas Pendidikan dan Kebudayaan Kabupaten Tanah Datar dibangun dengan Laravel dan Tailwind CSS.">
               <a>
                 <figure class="project-img">
                   <div class="project-item-icon-box"><ion-icon name="eye-outline"></ion-icon></div>
-                  <img src="./assets/images/4.PNG" alt="orizon" loading="lazy">
+                  <img src="./assets/images/disdik-tanah-datar.webp" alt="orizon" loading="lazy">
                 </figure>
                 <h3 class="project-title">Website Dinas Pendidikan dan Kebudayaan Kabupaten Tanah Datar (Laravel dan Tailwind)</h3>
                 <p class="project-category">PHP (Laravel)</p>
@@ -959,12 +1024,12 @@
             <li class="project-item active" data-filter-item data-category="laravel"
                 data-title="Website Rental Mobil Online (Laravel dan Bootstrap)"
                 data-category-label="PHP (Laravel)"
-                data-imgs="./assets/images/Web Persewaan Mobil Page 3.PNG"
+                data-imgs="./assets/images/rental-mobil.webp"
                 data-desc="Sistem rental mobil online berbasis web menggunakan Laravel dan Bootstrap.">
               <a>
                 <figure class="project-img">
                   <div class="project-item-icon-box"><ion-icon name="eye-outline"></ion-icon></div>
-                  <img src="./assets/images/Web Persewaan Mobil Page 3.PNG" alt="orizon" loading="lazy">
+                  <img src="./assets/images/rental-mobil.webp" alt="orizon" loading="lazy">
                 </figure>
                 <h3 class="project-title">Website Rental Mobil Online (Laravel dan Bootstrap)</h3>
                 <p class="project-category">PHP (Laravel)</p>

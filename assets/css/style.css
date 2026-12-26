@@ -2493,3 +2493,535 @@ body.light-mode .marquee-item:hover span {
   .marquee-track { animation: none; }
   .loader-logo, .loader-content::after { animation: none; }
 }
+
+/* =====================================================
+   UPDATE TAMPILAN (hasil review desain)
+   ===================================================== */
+
+/* ── 1. Teks lebih mudah dibaca ── */
+.about-text {
+  font-size: var(--fs-5);
+  font-weight: var(--fw-400);
+  line-height: 1.75;
+  color: hsl(0, 0%, 88%);
+  margin-bottom: 34px !important; /* menimpa inline style, beri napas sebelum "What I'm doing" */
+}
+
+.about-text p { text-align: left; } /* rata kiri: tidak ada celah lebar antar kata seperti justify */
+
+.contact-title {
+  font-size: 12px;
+  color: hsl(0, 0%, 76%);
+}
+
+/* Email/nomor tidak lagi terpotong "..." — boleh turun baris (setelah @) */
+.contact-info .contact-link {
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
+  overflow-wrap: anywhere;
+}
+
+/* ── 2. Hierarki: jarak antar section lebih lega, judul section lebih jelas ── */
+.service { margin-bottom: 48px; }
+.clients { margin-bottom: 40px; }
+
+.service-title,
+.clients-title {
+  font-size: 20px;
+  margin-bottom: 22px;
+}
+
+/* ── 3. Tombol Download CV = aksi utama (solid kuning) ── */
+.btn-cv .form-btn {
+  background: var(--orange-yellow-crayola);
+  color: hsl(240, 2%, 12%);
+  font-weight: var(--fw-500);
+}
+
+.btn-cv .form-btn::before { background: transparent; }
+
+.btn-cv .form-btn:hover { background: hsl(45, 100%, 80%); }
+
+.btn-cv .form-btn:hover::before { background: transparent; }
+
+/* ── 4. Marquee: logo lebih besar & kontras ── */
+.marquee-wrapper {
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, black 5%, black 95%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0%, black 5%, black 95%, transparent 100%);
+}
+
+.marquee-item {
+  min-width: 92px;
+  height: 104px;
+  background: rgba(255, 255, 255, 0.07);
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+.marquee-item img {
+  width: 48px;
+  height: 48px;
+  filter: none;
+}
+
+.marquee-item:hover img { filter: none; }
+
+.marquee-item span {
+  font-size: 0.78rem;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+/* Logo yang aslinya gelap (tidak terlihat di background gelap) */
+.marquee-item.is-dark img { filter: brightness(1.9) saturate(1.1); }
+.marquee-item.is-mid img  { filter: brightness(1.3); }
+
+/* Logo MySQL aslinya kecil di dalam kanvasnya, perbesar */
+.marquee-item img[alt="MySQL"] {
+  width: 60px;
+  height: 60px;
+  margin: -6px 0;
+}
+
+/* ── 5. Sidebar: ikon sosial lebih besar & mudah diklik ── */
+.social-list {
+  gap: 6px;
+  padding-left: 0;
+}
+
+.social-item .social-link {
+  display: flex;
+  padding: 7px;
+  font-size: 22px;
+  color: var(--light-gray);
+  border-radius: 10px;
+  transition: color 0.2s, background 0.2s;
+}
+
+.social-item .social-link:hover,
+.social-item .social-link:focus-visible {
+  color: var(--orange-yellow-crayola);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+/* ── 6. Badge "Open to work" ── */
+.title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.open-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  padding: 3px 10px;
+  border-radius: 8px;
+  font-size: 11px;
+  white-space: nowrap;
+  color: hsl(140, 55%, 72%);
+  background: hsla(140, 50%, 40%, 0.14);
+  border: 1px solid hsla(140, 50%, 55%, 0.3);
+}
+
+.open-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: hsl(140, 65%, 55%);
+  animation: openPulse 2.4s ease-out infinite;
+}
+
+@keyframes openPulse {
+  0%   { box-shadow: 0 0 0 0 hsla(140, 65%, 55%, 0.55); }
+  70%  { box-shadow: 0 0 0 6px hsla(140, 65%, 55%, 0); }
+  100% { box-shadow: 0 0 0 0 hsla(140, 65%, 55%, 0); }
+}
+
+@media (min-width: 1250px) {
+  .title-row {
+    flex-direction: column;
+    gap: 10px;
+  }
+}
+
+/* HP kecil: sidebar tertutup perlu sedikit lebih tinggi karena ada badge */
+@media (max-width: 579px) {
+  .sidebar { max-height: 135px; }
+  .sidebar.active { max-height: 430px; }
+}
+
+/* ── 7. Ringkasan angka (stats) ── */
+.stats { margin-bottom: 15px; }
+
+.stats-list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.stats-item {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 18px 10px;
+  border-radius: 14px;
+  text-align: center;
+  background: var(--border-gradient-onyx);
+  box-shadow: 0 8px 20px hsla(0, 0%, 0%, 0.25);
+}
+
+.stats-item::before {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  border-radius: inherit;
+  background: var(--bg-gradient-jet);
+  z-index: -1;
+}
+
+.stats-number {
+  font-size: 28px;
+  font-weight: var(--fw-600);
+  line-height: 1.1;
+  color: var(--orange-yellow-crayola);
+  font-variant-numeric: tabular-nums;
+}
+
+.stats-label {
+  font-size: var(--fs-7);
+  color: hsl(0, 0%, 80%);
+}
+
+@media (min-width: 580px) {
+  .stats-list { gap: 16px; }
+  .stats-item { padding: 22px 12px; }
+  .stats-number { font-size: 32px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .open-dot { animation: none; }
+}
+
+/* ── Dropdown pilihan bahasa CV ── */
+.cv-dropdown { position: relative; }
+
+.cv-chevron {
+  font-size: 14px !important;
+  margin-left: -2px;
+  transition: transform 0.2s ease;
+}
+
+.cv-dropdown.open .cv-chevron { transform: rotate(180deg); }
+
+.cv-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  min-width: 100%;
+  width: max-content;
+  z-index: 50;
+  padding: 6px;
+  border-radius: 14px;
+  background: var(--eerie-black-2);
+  border: 1px solid var(--jet);
+  box-shadow: 0 12px 28px hsla(0, 0%, 0%, 0.45);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-6px);
+  transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s;
+}
+
+.cv-dropdown.open .cv-menu {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.cv-menu a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 11px 14px;
+  border-radius: 9px;
+  font-size: var(--fs-6);
+  color: var(--white-2);
+  transition: background 0.15s, color 0.15s;
+}
+
+.cv-menu a:hover,
+.cv-menu a:focus-visible {
+  background: rgba(255, 255, 255, 0.07);
+  color: var(--orange-yellow-crayola);
+  outline: none;
+}
+
+.cv-code {
+  font-size: 11px;
+  font-weight: var(--fw-500);
+  color: hsl(0, 0%, 70%);
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.07);
+}
+
+@media (max-width: 768px) {
+  .cv-dropdown { width: 100%; }
+  .cv-menu { right: 0; width: auto; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cv-menu, .cv-chevron { transition: none; }
+}
+
+/* =====================================================
+   MENU BAWAH (HP & tablet): dock melayang dengan ikon
+   ===================================================== */
+
+/* Ikon hanya dipakai di dock mobile; di desktop menu tetap tab teks */
+.navbar-link ion-icon { display: none; }
+
+@media (max-width: 1023px) {
+  .navbar {
+    left: 50%;
+    bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+    width: min(92%, 440px);
+    transform: translateX(-50%);
+    padding: 6px;
+    border-radius: 22px;
+    background: hsla(240, 2%, 13%, 0.82);
+    -webkit-backdrop-filter: blur(16px) saturate(140%);
+    backdrop-filter: blur(16px) saturate(140%);
+    border: 1px solid hsla(0, 0%, 100%, 0.1);
+    box-shadow: 0 10px 30px hsla(0, 0%, 0%, 0.5);
+  }
+
+  .navbar-list {
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    gap: 4px;
+    padding: 0;
+  }
+
+  .navbar-item { flex: 1; min-width: 0; }
+
+  .navbar-link {
+    --fs-8: 11px;
+    width: 100%;
+    min-height: 56px;
+    padding: 8px 4px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    border-radius: 16px;
+    font-weight: var(--fw-500);
+    letter-spacing: 0.2px;
+    transition: color 0.2s ease, background 0.2s ease;
+  }
+
+  .navbar-link ion-icon {
+    display: block;
+    font-size: 22px;
+  }
+
+  .navbar-link:hover,
+  .navbar-link:focus-visible {
+    color: var(--white-2);
+    background: rgba(255, 255, 255, 0.05);
+    outline: none;
+  }
+
+  .navbar-link.active {
+    color: var(--orange-yellow-crayola);
+    background: hsla(45, 100%, 72%, 0.12);
+  }
+
+  .navbar-link.active ion-icon { animation: navPop 0.3s ease; }
+
+  /* ruang di bawah konten supaya tidak tertutup dock */
+  main { margin-bottom: 105px; }
+}
+
+@keyframes navPop {
+  0%   { transform: scale(0.8); }
+  60%  { transform: scale(1.15); }
+  100% { transform: scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .navbar-link.active ion-icon { animation: none; }
+}
+
+/* =====================================================
+   HALAMAN RESUME
+   ===================================================== */
+
+/* ── Judul section: ikon + judul + garis tipis ── */
+.timeline .title-wrapper,
+.section-head {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 28px;
+}
+
+.timeline .title-wrapper::after,
+.section-head::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, var(--jet), transparent);
+}
+
+.timeline .h3,
+.section-head .skills-title {
+  font-size: 20px;
+  margin: 0;
+}
+
+.timeline { margin-bottom: 44px; }
+
+/* ── Timeline ── */
+.timeline-item:not(:last-child) { margin-bottom: 32px; }
+
+.timeline-item-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  margin-bottom: 4px;
+  font-size: 16px;
+  font-weight: var(--fw-600);
+  line-height: 1.35;
+  color: var(--white-2);
+  transition: color 0.2s ease;
+}
+
+.timeline-item:hover .timeline-item-title { color: var(--orange-yellow-crayola); }
+
+/* Label jenis kerja: Contract / Internship / Training */
+.timeline-list .timeline-pill {
+  font-size: 11px;
+  font-weight: var(--fw-500);
+  line-height: 1.5;
+  padding: 1px 9px;
+  border-radius: 999px;
+  color: var(--orange-yellow-crayola);
+  background: hsla(45, 100%, 72%, 0.1);
+  border: 1px solid hsla(45, 100%, 72%, 0.25);
+}
+
+.timeline-role {
+  margin-bottom: 10px;
+  font-size: var(--fs-6);
+  font-weight: var(--fw-500);
+  line-height: 1.4;
+  color: var(--orange-yellow-crayola);
+}
+
+.timeline-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+  margin-bottom: 8px;
+}
+
+.timeline-list .timeline-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: var(--fw-400);
+  line-height: 1.4;
+  color: hsl(0, 0%, 80%);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.timeline-chip ion-icon {
+  flex-shrink: 0;
+  font-size: 14px;
+  color: var(--orange-yellow-crayola);
+}
+
+.timeline-text {
+  font-size: var(--fs-6);
+  font-weight: var(--fw-400);
+  color: hsl(0, 0%, 78%);
+}
+
+/* Titik timeline: sejajar dengan baris judul, yang terbaru menyala */
+.timeline-item::after {
+  top: 8px;
+  transition: transform 0.2s ease;
+}
+
+.timeline-item:first-child::after {
+  background: var(--orange-yellow-crayola);
+  box-shadow: 0 0 0 4px hsla(45, 100%, 72%, 0.2), 0 0 14px hsla(45, 100%, 72%, 0.55);
+}
+
+.timeline-item:hover::after { transform: scale(1.35); }
+
+@media (min-width: 580px) {
+  .timeline-item::after { top: 7px; }
+}
+
+/* ── Skills ── */
+.skill { margin-bottom: 44px; }
+
+.skills-list { padding: 24px 22px; }
+
+.skills-item:not(:last-child) { margin-bottom: 24px; }
+
+.skill .title-wrapper {
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 4px;
+}
+
+.skill .title-wrapper .h5 {
+  font-size: 15px;
+  font-weight: var(--fw-600);
+  color: var(--white-2);
+}
+
+.skill .title-wrapper data {
+  flex-shrink: 0;
+  font-size: 13px;
+  font-weight: var(--fw-500);
+  color: var(--orange-yellow-crayola);
+}
+
+.skill-detail {
+  margin: 0 0 10px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: hsl(0, 0%, 72%);
+}
+
+.skills-item .title-wrapper + .skill-progress-bg { margin-top: 8px; }
+
+/* Bar terisi dari kiri saat terlihat di layar (hanya jika JS aktif) */
+.js .skill-progress-fill {
+  clip-path: inset(0 100% 0 0 round 10px);
+  transition: clip-path 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) var(--d, 0ms);
+}
+
+.js .skills-item.is-visible .skill-progress-fill {
+  clip-path: inset(0 0 0 0 round 10px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js .skill-progress-fill { clip-path: none; transition: none; }
+  .timeline-item::after, .timeline-item-title { transition: none; }
+}
