@@ -3155,3 +3155,415 @@ body.light-mode .marquee-item:hover span {
     text-overflow: ellipsis;
   }
 }
+
+/* =====================================================
+   HALAMAN PROJECT
+   ===================================================== */
+
+/* ── Filter: pill dengan jumlah ── */
+.filter-list {
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-left: 0;
+  margin-bottom: 26px;
+}
+
+.filter-item { flex: 0 0 auto; }
+
+.filter-item button {
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 8px 8px 16px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: var(--fw-500);
+  color: hsl(0, 0%, 78%);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition: color 0.2s, background 0.2s, border-color 0.2s;
+}
+
+.filter-item button:hover {
+  color: var(--white-2);
+  background: rgba(255, 255, 255, 0.09);
+}
+
+.filter-item button.active {
+  color: hsl(240, 2%, 12%);
+  background: var(--orange-yellow-crayola);
+  border-color: transparent;
+}
+
+.filter-count {
+  min-width: 24px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  line-height: 1.6;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.filter-item button.active .filter-count { background: rgba(0, 0, 0, 0.15); }
+
+/* ── Kartu project ── */
+.project-list { gap: 24px; }
+
+.project-item.active { display: flex; }
+
+.project-item > a {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 10px 10px 16px;
+  border-radius: 18px;
+  background: var(--border-gradient-onyx);
+  box-shadow: var(--shadow-4);
+  cursor: pointer;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.project-item > a::before {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  border-radius: inherit;
+  background: var(--eerie-black-1);
+  z-index: -1;
+}
+
+.project-item > a:hover,
+.project-item > a:focus-visible {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 30px hsla(0, 0%, 0%, 0.45);
+  outline: none;
+}
+
+.project-item > a:focus-visible::before { background: hsl(240, 2%, 16%); }
+
+.project-img {
+  height: 0;
+  padding-bottom: 56.25%; /* rasio 16:9 (cara ini jalan di semua browser) */
+  border-radius: 12px;
+  margin-bottom: 14px;
+}
+
+.project-img img {
+  position: absolute;
+  inset: 0;
+  object-position: top center; /* bagian atas website (header) yang paling informatif */
+}
+
+.project-title {
+  margin: 0 6px 14px;
+  font-size: 15px;
+  font-weight: var(--fw-500);
+  line-height: 1.45;
+  text-transform: none;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.project-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: auto 6px 0;
+}
+
+.project-item .project-category {
+  margin: 0;
+  padding: 3px 11px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: var(--fw-500);
+  color: hsl(0, 0%, 80%);
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.project-item[data-category="laravel"] .project-category {
+  color: hsl(5, 90%, 76%);
+  background: hsla(5, 85%, 60%, 0.12);
+  border-color: hsla(5, 85%, 60%, 0.3);
+}
+
+.project-item[data-category="php native"] .project-category {
+  color: hsl(235, 70%, 82%);
+  background: hsla(235, 55%, 62%, 0.15);
+  border-color: hsla(235, 55%, 62%, 0.32);
+}
+
+.project-more,
+.cert-more {
+  flex-shrink: 0;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12.5px;
+  font-weight: var(--fw-500);
+  color: var(--orange-yellow-crayola);
+}
+
+.project-more ion-icon,
+.cert-more ion-icon { transition: transform 0.2s ease; }
+
+.project-item > a:hover .project-more ion-icon { transform: translateX(3px); }
+.blog-post-item > a:hover .cert-more ion-icon { transform: scale(1.15); }
+
+/* =====================================================
+   HALAMAN CERTIFICATE
+   ===================================================== */
+
+.blog-posts-list {
+  grid-template-columns: 1fr;
+  gap: 18px;
+}
+
+.blog-post-item > a {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 10px;
+  border-radius: 18px;
+  cursor: pointer;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.blog-post-item > a:hover,
+.blog-post-item > a:focus-visible {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 30px hsla(0, 0%, 0%, 0.45);
+  outline: none;
+}
+
+.blog-banner-box {
+  position: relative;
+  height: 0;
+  padding-bottom: 62.5%; /* rasio 16:10 */
+  border-radius: 12px;
+  background: hsl(240, 2%, 10%);
+}
+
+.blog-banner-box img {
+  position: absolute;
+  inset: 0;
+  object-position: top center;
+}
+
+.blog-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  padding: 2px 8px 8px;
+}
+
+.blog-meta { margin-bottom: 2px; }
+
+.blog-meta .blog-category {
+  font-size: 13px;
+  font-weight: var(--fw-500);
+  color: var(--orange-yellow-crayola);
+}
+
+.blog-meta time {
+  padding: 1px 9px;
+  border-radius: 999px;
+  font-size: 12px;
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.blog-meta .dot { display: none; }
+
+.blog-item-title {
+  margin: 0;
+  text-transform: none; /* judul tampil persis seperti yang ditulis (bukan "Dan" kapital) */
+  font-size: 17px;
+  font-weight: var(--fw-500);
+  line-height: 1.4;
+}
+
+.cert-more { margin-top: 6px; }
+
+/* Tablet ke atas: gambar di kiri, keterangan di kanan */
+@media (min-width: 580px) {
+  .blog-post-item > a {
+    flex-direction: row;
+    align-items: stretch;
+    gap: 22px;
+    padding: 12px;
+  }
+
+  .blog-banner-box {
+    flex: 0 0 min(40%, 260px);
+    height: 0;
+    padding-bottom: min(30%, 195px); /* kira-kira 4:3 dari lebar kolom gambar */
+  }
+
+  .blog-content { padding: 6px 14px 6px 0; }
+  .blog-item-title { font-size: 18px; }
+}
+
+/* Popup sertifikat: tampil utuh, tidak dipotong */
+.project-modal-overlay.is-cert .modal-slideshow { height: min(58vh, 460px); }
+.project-modal-overlay.is-cert .modal-slideshow .slide img { object-fit: contain; }
+
+@media (prefers-reduced-motion: reduce) {
+  .project-item > a,
+  .blog-post-item > a,
+  .project-more ion-icon,
+  .cert-more ion-icon { transition: none; }
+}
+
+/* =====================================================
+   RESUME: LANGUAGE & MY SKILLS (kartu per kategori)
+   ===================================================== */
+
+.skill-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+@media (min-width: 768px) {
+  .skill-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+}
+
+.skill-grid > .skills-item { margin-bottom: 0; }
+
+.skill-card {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 18px;
+  border-radius: 16px;
+  background: var(--border-gradient-onyx);
+  box-shadow: var(--shadow-4);
+  transition: transform 0.25s ease;
+}
+
+.skill-card::before {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  border-radius: inherit;
+  background: var(--eerie-black-1);
+  z-index: -1;
+}
+
+.skill-card:hover { transform: translateY(-3px); }
+
+.skill-card-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.skill-icon {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  font-size: 19px;
+  color: var(--orange-yellow-crayola);
+  background: var(--jet);
+}
+
+.skill-card .h5 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: var(--fw-600);
+  line-height: 1.3;
+  color: var(--white-2);
+}
+
+/* Teknologi: label kecil, bukan satu kalimat panjang */
+.skill-tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.skill-tags li {
+  padding: 4px 10px;
+  border-radius: 8px;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: hsl(0, 0%, 86%);
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+.skill-card .skill-detail {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.65;
+  color: hsl(0, 0%, 76%);
+}
+
+/* Bar tipis + persen di kanan bawah kartu */
+.skill-level {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: auto;
+}
+
+.skill-level .skill-progress-bg {
+  flex: 1;
+  height: 6px;
+  margin: 0;
+}
+
+.skill-level data {
+  min-width: 38px;
+  text-align: right;
+  font-size: 12.5px;
+  font-weight: var(--fw-500);
+  color: var(--orange-yellow-crayola);
+}
+
+@media (max-width: 380px) {
+  .skill-card { padding: 14px; }
+  .skill-tags li { font-size: 12px; padding: 3px 9px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skill-card { transition: none; }
+}
+
+/* ── Latar halaman utama: jaring garis kuning (particles) ── */
+#particles-js {
+  position: fixed;
+  inset: 0;
+  z-index: -1;            /* di belakang semua kartu, di atas warna latar */
+  pointer-events: none;   /* tidak menghalangi klik / cursor custom */
+  opacity: 0;
+  transition: opacity 1.4s ease;
+}
+
+#particles-js.is-ready { opacity: 1; }
+
+#particles-js canvas { display: block; }
+
+@media (prefers-reduced-motion: reduce) {
+  #particles-js { transition: none; }
+}

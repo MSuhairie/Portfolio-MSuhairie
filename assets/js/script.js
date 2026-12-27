@@ -67,7 +67,7 @@ select.addEventListener("click", function () { elementToggleFunc(this); });
 for (let i = 0; i < selectItems.length; i++) {
   selectItems[i].addEventListener("click", function () {
 
-    let selectedValue = this.innerText.toLowerCase();
+    let selectedValue = (this.dataset.filterValue || this.innerText).toLowerCase();
     selectValue.innerText = this.innerText;
     elementToggleFunc(select);
     filterFunc(selectedValue);
@@ -101,8 +101,10 @@ for (let i = 0; i < filterBtn.length; i++) {
 
   filterBtn[i].addEventListener("click", function () {
 
-    let selectedValue = this.innerText.toLowerCase();
-    selectValue.innerText = this.innerText;
+    // nilai filter dari data-filter-value (innerText ikut berisi angka jumlah)
+    let selectedValue = (this.dataset.filterValue || this.innerText).toLowerCase();
+    const labelEl = this.querySelector(".filter-label");
+    selectValue.innerText = labelEl ? labelEl.textContent : this.innerText;
     filterFunc(selectedValue);
 
     lastClickedBtn.classList.remove("active");
@@ -213,10 +215,17 @@ prevBtn.addEventListener('click', () => { clearInterval(autoPlay); goTo(currentS
 nextBtn.addEventListener('click', () => { clearInterval(autoPlay); goTo(currentSlide + 1); });
 
 // Buka modal
-document.querySelectorAll('.project-item').forEach(item => {
+let lastFocus = null;
+
+// Kartu project DAN sertifikat membuka popup yang sama
+document.querySelectorAll('.project-item, .blog-post-item').forEach(item => {
   item.addEventListener('click', function () {
     const imgs = (this.dataset.imgs || this.dataset.img || '').split(',').map(s => s.trim()).filter(Boolean);
     buildSlides(imgs);
+
+    // Sertifikat ditampilkan utuh (contain), project dipotong rapi (cover)
+    modal.classList.toggle('is-cert', this.classList.contains('blog-post-item'));
+    lastFocus = document.activeElement;
 
     document.getElementById('modalTitle').textContent    = this.dataset.title || '';
     document.getElementById('modalCategory').textContent = this.dataset.categoryLabel || '';
@@ -236,6 +245,7 @@ document.querySelectorAll('.project-item').forEach(item => {
 function closeModal() {
   modal.classList.remove('active');
   clearInterval(autoPlay);
+  if (lastFocus && lastFocus.focus) lastFocus.focus(); // fokus kembali ke kartu yang dibuka
 }
 
 closeBtn.addEventListener('click', closeModal);
@@ -366,7 +376,9 @@ document.addEventListener('mousemove', (e) => {
       if (Array.isArray(list)) {
         list.forEach(p => p.pJS.fn.vendors.destroypJS());
       }
+      window.pJSDom = []; // destroypJS mengosongkan variabel ini; reset supaya particlesJS bisa dipakai lagi
       loaderWrapper.remove();
+      initMainParticles(); // jaring garis yang sama pindah ke latar halaman utama
     }, 700); // tunggu fade-out selesai
   }
 
@@ -619,3 +631,56 @@ if (marqueeTrack) {
     observer.observe(el);
   });
 })();
+
+
+// ── PROJECT & CERTIFICATE: jumlah di tombol filter + akses keyboard ──
+(function initCards() {
+  // Jumlah project per kategori dihitung otomatis dari data
+  const items = [...document.querySelectorAll('[data-filter-item]')];
+  document.querySelectorAll('.filter-count').forEach(el => {
+    const v = el.dataset.countFor;
+    el.textContent = v === 'all' ? items.length : items.filter(i => i.dataset.category === v).length;
+  });
+
+  // Kartu bisa dibuka dengan keyboard (Tab lalu Enter / Spasi)
+  document.querySelectorAll('.project-item > a, .blog-post-item > a').forEach(a => {
+    a.setAttribute('role', 'button');
+    a.tabIndex = 0;
+    a.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); a.click(); }
+    });
+  });
+})();
+
+
+// ── LATAR HALAMAN UTAMA: jaring garis kuning seperti di loading screen ──
+function initMainParticles() {
+  const host = document.getElementById('particles-js');
+  if (!host || typeof particlesJS === 'undefined') return;
+
+  // Hormati pengaturan "reduce motion": cukup pola titik statis
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  const touch = window.matchMedia('(hover: none)').matches;
+
+  particlesJS('particles-js', {
+    particles: {
+      number: { value: window.innerWidth < 600 ? 28 : 70, density: { enable: true, value_area: 900 } },
+      color: { value: '#f5c518' },
+      shape: { type: 'circle' },
+      opacity: { value: 0.35, random: true, anim: { enable: true, speed: 0.8, opacity_min: 0.1 } },
+      size: { value: 2, random: true },
+      line_linked: { enable: true, distance: 140, color: '#f5c518', opacity: 0.18, width: 1 },
+      move: { enable: true, speed: 0.9, direction: 'none', random: true, out_mode: 'out' }
+    },
+    interactivity: {
+      // 'window' + pointer-events:none di CSS: garis ikut kursor tanpa menghalangi klik
+      detect_on: 'window',
+      events: { onhover: { enable: !touch, mode: 'grab' }, onclick: { enable: false }, resize: true },
+      modes: { grab: { distance: 150, line_linked: { opacity: 0.45 } } }
+    },
+    retina_detect: true
+  });
+
+  host.classList.add('is-ready'); // fade-in halus
+}

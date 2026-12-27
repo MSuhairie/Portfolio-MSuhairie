@@ -71,6 +71,9 @@
 </head>
 
 <body>
+  <!-- Latar belakang jaring garis kuning (sama seperti di loading screen) -->
+  <div id="particles-js" aria-hidden="true"></div>
+
   <!-- Loading Screen -->
   <div class="loader-wrapper" id="loaderWrapper">
     <div id="loader-particles"></div>
@@ -697,24 +700,30 @@
             </div>
             <h3 class="h3 skills-title">Language</h3>
           </div>
-          <ul class="skills-list content-card">
-            <li class="skills-item">
-              <div class="title-wrapper">
+          <ul class="skill-grid">
+            <li class="skills-item skill-card">
+              <div class="skill-card-head">
+                <div class="skill-icon"><ion-icon name="chatbubble-ellipses-outline" aria-hidden="true"></ion-icon></div>
                 <h5 class="h5">Bahasa Indonesia</h5>
-                <data value="100">100%</data>
               </div>
-              <div class="skill-progress-bg">
-                <div class="skill-progress-fill" style="width: 100%;"></div>
+              <div class="skill-level">
+                <div class="skill-progress-bg">
+                  <div class="skill-progress-fill" style="width: 100%;"></div>
+                </div>
+                <data value="100">100%</data>
               </div>
             </li>
 
-            <li class="skills-item">
-              <div class="title-wrapper">
+            <li class="skills-item skill-card">
+              <div class="skill-card-head">
+                <div class="skill-icon"><ion-icon name="chatbubble-ellipses-outline" aria-hidden="true"></ion-icon></div>
                 <h5 class="h5">English</h5>
-                <data value="90">90%</data>
               </div>
-              <div class="skill-progress-bg">
-                <div class="skill-progress-fill" style="width: 90%;"></div>
+              <div class="skill-level">
+                <div class="skill-progress-bg">
+                  <div class="skill-progress-fill" style="width: 90%;"></div>
+                </div>
+                <data value="90">90%</data>
               </div>
             </li>
           </ul>
@@ -727,125 +736,203 @@
             </div>
             <h3 class="h3 skills-title">My skills</h3>
           </div>
-          <ul class="skills-list content-card">
-            <li class="skills-item">
-              <div class="title-wrapper">
+          <ul class="skill-grid">
+            <li class="skills-item skill-card">
+              <div class="skill-card-head">
+                <div class="skill-icon"><ion-icon name="server-outline" aria-hidden="true"></ion-icon></div>
                 <h5 class="h5">Backend</h5>
+              </div>
+              <ul class="skill-tags">
+                <li>PHP (Native, CodeIgniter, Laravel)</li>
+                <li>Node Js</li>
+                <li>TypeScript</li>
+                <li>Java (Spring Boot)</li>
+                <li>Golang (Gin Framework)</li>
+              </ul>
+              <div class="skill-level">
+                <div class="skill-progress-bg">
+                  <div class="skill-progress-fill" style="width: 99%;"></div>
+                </div>
                 <data value="99">99%</data>
               </div>
-              <p class="skill-detail">PHP (Native, CodeIgniter, Laravel), Node Js, TypeScript, Java (Spring Boot), Golang (Gin Framework)</p>
-              <div class="skill-progress-bg">
-                <div class="skill-progress-fill" style="width: 99%;"></div>
-              </div>
             </li>
 
-            <li class="skills-item">
-              <div class="title-wrapper">
+            <li class="skills-item skill-card">
+              <div class="skill-card-head">
+                <div class="skill-icon"><ion-icon name="browsers-outline" aria-hidden="true"></ion-icon></div>
                 <h5 class="h5">Frontend</h5>
+              </div>
+              <ul class="skill-tags">
+                <li>Angular JS</li>
+                <li>Vue JS</li>
+                <li>Bootstrap</li>
+                <li>Tailwind CSS</li>
+                <li>AJAX</li>
+              </ul>
+              <div class="skill-level">
+                <div class="skill-progress-bg">
+                  <div class="skill-progress-fill" style="width: 95%;"></div>
+                </div>
                 <data value="95">95%</data>
               </div>
-              <p class="skill-detail">Angular JS, Vue JS, Bootstrap, Tailwind CSS, AJAX</p>
-              <div class="skill-progress-bg">
-                <div class="skill-progress-fill" style="width: 95%;"></div>
-              </div>
             </li>
 
-            <li class="skills-item">
-              <div class="title-wrapper">
+            <li class="skills-item skill-card">
+              <div class="skill-card-head">
+                <div class="skill-icon"><ion-icon name="layers-outline" aria-hidden="true"></ion-icon></div>
                 <h5 class="h5">Database</h5>
-                <data value="100">100%</data>
               </div>
-              <p class="skill-detail">MySQL and PostgreSQL, Query SQL, Database Design, relationships between tables</p>
-              <div class="skill-progress-bg">
-                <div class="skill-progress-fill" style="width: 100%;"></div>
+              <ul class="skill-tags">
+                <li>MySQL</li>
+                <li>PostgreSQL</li>
+                <li>Query SQL</li>
+                <li>Database Design</li>
+                <li>Relationships between tables</li>
+              </ul>
+              <div class="skill-level">
+                <div class="skill-progress-bg">
+                  <div class="skill-progress-fill" style="width: 100%;"></div>
+                </div>
+                <data value="100">100%</data>
               </div>
             </li>
 
-            <li class="skills-item">
-              <div class="title-wrapper">
-                <h5 class="h5">API & Authentication</h5>
-                <data value="100">100%</data>
+            <li class="skills-item skill-card">
+              <div class="skill-card-head">
+                <div class="skill-icon"><ion-icon name="key-outline" aria-hidden="true"></ion-icon></div>
+                <h5 class="h5">API &amp; Authentication</h5>
               </div>
-              <p class="skill-detail">RESTful API, JWT (JSON Web Token), Postman</p>
-              <div class="skill-progress-bg">
-                <div class="skill-progress-fill" style="width: 100%;"></div>
+              <ul class="skill-tags">
+                <li>RESTful API</li>
+                <li>JWT (JSON Web Token)</li>
+                <li>Postman</li>
+              </ul>
+              <div class="skill-level">
+                <div class="skill-progress-bg">
+                  <div class="skill-progress-fill" style="width: 100%;"></div>
+                </div>
+                <data value="100">100%</data>
               </div>
             </li>
 
-            <li class="skills-item">
-              <div class="title-wrapper">
-                <h5 class="h5">Version Control & Collaboration</h5>
-                <data value="100">100%</data>
+            <li class="skills-item skill-card">
+              <div class="skill-card-head">
+                <div class="skill-icon"><ion-icon name="git-branch-outline" aria-hidden="true"></ion-icon></div>
+                <h5 class="h5">Version Control &amp; Collaboration</h5>
               </div>
-              <p class="skill-detail">Git, GitHub, GitLab</p>
-              <div class="skill-progress-bg">
-                <div class="skill-progress-fill" style="width: 100%;"></div>
+              <ul class="skill-tags">
+                <li>Git</li>
+                <li>GitHub</li>
+                <li>GitLab</li>
+              </ul>
+              <div class="skill-level">
+                <div class="skill-progress-bg">
+                  <div class="skill-progress-fill" style="width: 100%;"></div>
+                </div>
+                <data value="100">100%</data>
               </div>
             </li>
 
-            <li class="skills-item">
-              <div class="title-wrapper">
+            <li class="skills-item skill-card">
+              <div class="skill-card-head">
+                <div class="skill-icon"><ion-icon name="construct-outline" aria-hidden="true"></ion-icon></div>
                 <h5 class="h5">Supporting Tools</h5>
-                <data value="100">100%</data>
               </div>
-              <p class="skill-detail">Postman, Visual Studio Code, Power BI and Looker Studio</p>
-              <div class="skill-progress-bg">
-                <div class="skill-progress-fill" style="width: 100%;"></div>
+              <ul class="skill-tags">
+                <li>Postman</li>
+                <li>Visual Studio Code</li>
+                <li>Power BI</li>
+                <li>Looker Studio</li>
+              </ul>
+              <div class="skill-level">
+                <div class="skill-progress-bg">
+                  <div class="skill-progress-fill" style="width: 100%;"></div>
+                </div>
+                <data value="100">100%</data>
               </div>
             </li>
 
-            <li class="skills-item">
-              <div class="title-wrapper">
-                <h5 class="h5">DevOps & Deployment</h5>
-                <data value="100">100%</data>
+            <li class="skills-item skill-card">
+              <div class="skill-card-head">
+                <div class="skill-icon"><ion-icon name="cloud-upload-outline" aria-hidden="true"></ion-icon></div>
+                <h5 class="h5">DevOps &amp; Deployment</h5>
               </div>
-              <p class="skill-detail">Docker, cPanel, FTP, VPS Deployment, Shared Hosting</p>
-              <div class="skill-progress-bg">
-                <div class="skill-progress-fill" style="width: 100%;"></div>
+              <ul class="skill-tags">
+                <li>Docker</li>
+                <li>CPanel</li>
+                <li>FTP</li>
+                <li>VPS Deployment</li>
+                <li>Shared Hosting</li>
+              </ul>
+              <div class="skill-level">
+                <div class="skill-progress-bg">
+                  <div class="skill-progress-fill" style="width: 100%;"></div>
+                </div>
+                <data value="100">100%</data>
               </div>
             </li>
 
-            <li class="skills-item">
-              <div class="title-wrapper">
+            <li class="skills-item skill-card">
+              <div class="skill-card-head">
+                <div class="skill-icon"><ion-icon name="document-text-outline" aria-hidden="true"></ion-icon></div>
                 <h5 class="h5">Microsoft Office</h5>
+              </div>
+              <ul class="skill-tags">
+                <li>Word</li>
+                <li>Excel</li>
+                <li>PowerPoint</li>
+              </ul>
+              <div class="skill-level">
+                <div class="skill-progress-bg">
+                  <div class="skill-progress-fill" style="width: 100%;"></div>
+                </div>
                 <data value="100">100%</data>
               </div>
-              <p class="skill-detail">Word, Excel, PowerPoint</p>
-              <div class="skill-progress-bg">
-                <div class="skill-progress-fill" style="width: 100%;"></div>
+            </li>
+
+            <li class="skills-item skill-card">
+              <div class="skill-card-head">
+                <div class="skill-icon"><ion-icon name="color-palette-outline" aria-hidden="true"></ion-icon></div>
+                <h5 class="h5">Design &amp; UI/UX</h5>
+              </div>
+              <ul class="skill-tags">
+                <li>CorelDRAW X7</li>
+                <li>Figma</li>
+                <li>Canva</li>
+              </ul>
+              <div class="skill-level">
+                <div class="skill-progress-bg">
+                  <div class="skill-progress-fill" style="width: 90%;"></div>
+                </div>
+                <data value="90">90%</data>
               </div>
             </li>
 
-            <li class="skills-item">
-              <div class="title-wrapper">
-                <h5 class="h5">Design & UI/UX</h5>
-                <data value="90">90%</data>
-              </div>
-              <p class="skill-detail">CorelDRAW X7, Figma, Canva</p>
-              <div class="skill-progress-bg">
-                <div class="skill-progress-fill" style="width: 90%;"></div>
-              </div>
-            </li>
-
-            <li class="skills-item">
-              <div class="title-wrapper">
-                <h5 class="h5">Networking & Infrastructure</h5>
-                <data value="90">90%</data>
+            <li class="skills-item skill-card">
+              <div class="skill-card-head">
+                <div class="skill-icon"><ion-icon name="wifi-outline" aria-hidden="true"></ion-icon></div>
+                <h5 class="h5">Networking &amp; Infrastructure</h5>
               </div>
               <p class="skill-detail">Installation, configuration, and troubleshooting of LAN and Wi-Fi networks, including basic cabling and network device management.</p>
-              <div class="skill-progress-bg">
-                <div class="skill-progress-fill" style="width: 90%;"></div>
+              <div class="skill-level">
+                <div class="skill-progress-bg">
+                  <div class="skill-progress-fill" style="width: 90%;"></div>
+                </div>
+                <data value="90">90%</data>
               </div>
             </li>
 
-            <li class="skills-item">
-              <div class="title-wrapper">
-                <h5 class="h5">Hardware & IT Support</h5>
-                <data value="90">90%</data>
+            <li class="skills-item skill-card">
+              <div class="skill-card-head">
+                <div class="skill-icon"><ion-icon name="hardware-chip-outline" aria-hidden="true"></ion-icon></div>
+                <h5 class="h5">Hardware &amp; IT Support</h5>
               </div>
               <p class="skill-detail">Computer and printer troubleshooting, operating system reinstallation, and hardware maintenance to ensure seamless daily business operations.</p>
-              <div class="skill-progress-bg">
-                <div class="skill-progress-fill" style="width: 90%;"></div>
+              <div class="skill-level">
+                <div class="skill-progress-bg">
+                  <div class="skill-progress-fill" style="width: 90%;"></div>
+                </div>
+                <data value="90">90%</data>
               </div>
             </li>
           </ul>
@@ -862,15 +949,15 @@
         <section class="projects">
           <ul class="filter-list">
             <li class="filter-item">
-              <button class="active" data-filter-btn>All</button>
+              <button class="active" data-filter-btn data-filter-value="all"><span class="filter-label">All</span><span class="filter-count" data-count-for="all">12</span></button>
             </li>
 
             <li class="filter-item">
-              <button data-filter-btn>Laravel</button>
+              <button data-filter-btn data-filter-value="laravel"><span class="filter-label">Laravel</span><span class="filter-count" data-count-for="laravel">8</span></button>
             </li>
 
             <li class="filter-item">
-              <button data-filter-btn>PHP Native</button>
+              <button data-filter-btn data-filter-value="php native"><span class="filter-label">PHP Native</span><span class="filter-count" data-count-for="php native">4</span></button>
             </li>
           </ul>
 
@@ -884,15 +971,15 @@
 
             <ul class="select-list">
               <li class="select-item">
-                <button data-select-item>All</button>
+                <button data-select-item data-filter-value="all">All</button>
               </li>
               
               <li class="select-item">
-                <button data-select-item>Laravel</button>
+                <button data-select-item data-filter-value="laravel">Laravel</button>
               </li>
 
               <li class="select-item">
-                <button data-select-item>PHP Native</button>
+                <button data-select-item data-filter-value="php native">PHP Native</button>
               </li>
             </ul>
           </div>
@@ -910,8 +997,11 @@
                   </div>
                   <img src="./assets/images/bpvp-padang.webp" alt="finance" loading="lazy">
                 </figure>
-                <h3 class="project-title">Website BPVP Padang Kemnaker (PHP Native dan Bootstrap).</h3>
-                <p class="project-category">PHP Native</p>
+                <h3 class="project-title">Website BPVP Padang Kemnaker (PHP Native dan Bootstrap)</h3>
+                <div class="project-foot">
+                  <p class="project-category">PHP Native</p>
+                  <span class="project-more">View details <ion-icon name="arrow-forward-outline" aria-hidden="true"></ion-icon></span>
+                </div>
               </a>
             </li>
 
@@ -925,10 +1015,13 @@
                   <div class="project-item-icon-box">
                     <ion-icon name="eye-outline"></ion-icon>
                   </div>
-                  <img src="./assets/images/unand-hilirisasi.webp" alt="orizon" loading="lazy">
+                  <img src="./assets/images/unand-hilirisasi.webp" alt="Website Hilirisasi-Riset Universitas Andalas (Laravel dan Tailwind)" loading="lazy">
                 </figure>
                 <h3 class="project-title">Website Hilirisasi-Riset Universitas Andalas (Laravel dan Tailwind)</h3>
-                <p class="project-category">PHP (Laravel)</p>
+                <div class="project-foot">
+                  <p class="project-category">PHP (Laravel)</p>
+                  <span class="project-more">View details <ion-icon name="arrow-forward-outline" aria-hidden="true"></ion-icon></span>
+                </div>
               </a>
             </li>
 
@@ -940,10 +1033,13 @@
               <a>
                 <figure class="project-img">
                   <div class="project-item-icon-box"><ion-icon name="eye-outline"></ion-icon></div>
-                  <img src="./assets/images/poltek-ati-padang.webp" alt="orizon" loading="lazy">
+                  <img src="./assets/images/poltek-ati-padang.webp" alt="Website Politeknik ATI Padang (Laravel dan Rest API)" loading="lazy">
                 </figure>
                 <h3 class="project-title">Website Politeknik ATI Padang (Laravel dan Rest API)</h3>
-                <p class="project-category">PHP (Laravel)</p>
+                <div class="project-foot">
+                  <p class="project-category">PHP (Laravel)</p>
+                  <span class="project-more">View details <ion-icon name="arrow-forward-outline" aria-hidden="true"></ion-icon></span>
+                </div>
               </a>
             </li>
 
@@ -955,10 +1051,13 @@
               <a>
                 <figure class="project-img">
                   <div class="project-item-icon-box"><ion-icon name="eye-outline"></ion-icon></div>
-                  <img src="./assets/images/6.PNG" alt="orizon" loading="lazy">
+                  <img src="./assets/images/6.PNG" alt="Website Penilaian Siswa Universitas Negeri Padang (Laravel)" loading="lazy">
                 </figure>
                 <h3 class="project-title">Website Penilaian Siswa Universitas Negeri Padang (Laravel)</h3>
-                <p class="project-category">PHP (Laravel)</p>
+                <div class="project-foot">
+                  <p class="project-category">PHP (Laravel)</p>
+                  <span class="project-more">View details <ion-icon name="arrow-forward-outline" aria-hidden="true"></ion-icon></span>
+                </div>
               </a>
             </li>
 
@@ -970,10 +1069,13 @@
               <a>
                 <figure class="project-img">
                   <div class="project-item-icon-box"><ion-icon name="eye-outline"></ion-icon></div>
-                  <img src="./assets/images/smkn2-arsip-buku-tamu.webp" alt="orizon" loading="lazy">
+                  <img src="./assets/images/smkn2-arsip-buku-tamu.webp" alt="Website Arsip dan Buku Tamu SMKN 2 Padang (Laravel)" loading="lazy">
                 </figure>
                 <h3 class="project-title">Website Arsip dan Buku Tamu SMKN 2 Padang (Laravel)</h3>
-                <p class="project-category">PHP (Laravel)</p>
+                <div class="project-foot">
+                  <p class="project-category">PHP (Laravel)</p>
+                  <span class="project-more">View details <ion-icon name="arrow-forward-outline" aria-hidden="true"></ion-icon></span>
+                </div>
               </a>
             </li>
 
@@ -985,10 +1087,13 @@
               <a>
                 <figure class="project-img">
                   <div class="project-item-icon-box"><ion-icon name="eye-outline"></ion-icon></div>
-                  <img src="./assets/images/febi-uin-imam-bonjol.webp" alt="orizon" loading="lazy">
+                  <img src="./assets/images/febi-uin-imam-bonjol.webp" alt="Website Fakultas Ekonomi Bisnis Islam UIN Imam Bonjol (Laravel dan Tailwind)" loading="lazy">
                 </figure>
-                <h3 class="project-title">Website Falkutas Ekonomi Bisnis Islam Universitas Islam Negeri Imam Bonjol (Laravel dan Tailwind)</h3>
-                <p class="project-category">PHP (Laravel)</p>
+                <h3 class="project-title">Website Fakultas Ekonomi Bisnis Islam Universitas Islam Negeri Imam Bonjol (Laravel dan Tailwind)</h3>
+                <div class="project-foot">
+                  <p class="project-category">PHP (Laravel)</p>
+                  <span class="project-more">View details <ion-icon name="arrow-forward-outline" aria-hidden="true"></ion-icon></span>
+                </div>
               </a>
             </li>
 
@@ -1000,10 +1105,13 @@
               <a>
                 <figure class="project-img">
                   <div class="project-item-icon-box"><ion-icon name="eye-outline"></ion-icon></div>
-                  <img src="./assets/images/disdik-tanah-datar.webp" alt="orizon" loading="lazy">
+                  <img src="./assets/images/disdik-tanah-datar.webp" alt="Website Dinas Pendidikan dan Kebudayaan Kabupaten Tanah Datar (Laravel dan Tailwind)" loading="lazy">
                 </figure>
                 <h3 class="project-title">Website Dinas Pendidikan dan Kebudayaan Kabupaten Tanah Datar (Laravel dan Tailwind)</h3>
-                <p class="project-category">PHP (Laravel)</p>
+                <div class="project-foot">
+                  <p class="project-category">PHP (Laravel)</p>
+                  <span class="project-more">View details <ion-icon name="arrow-forward-outline" aria-hidden="true"></ion-icon></span>
+                </div>
               </a>
             </li>
 
@@ -1015,10 +1123,13 @@
               <a>
                 <figure class="project-img">
                   <div class="project-item-icon-box"><ion-icon name="eye-outline"></ion-icon></div>
-                  <img src="./assets/images/8.PNG" alt="orizon" loading="lazy">
+                  <img src="./assets/images/8.PNG" alt="Website dan Aplikasi Android Tagihan Sales PT. Marijaya (Laravel dan Rest API)" loading="lazy">
                 </figure>
                 <h3 class="project-title">Website dan Aplikasi Android Tagihan Sales PT. Marijaya (Laravel dan Rest API)</h3>
-                <p class="project-category">PHP (Laravel)</p>
+                <div class="project-foot">
+                  <p class="project-category">PHP (Laravel)</p>
+                  <span class="project-more">View details <ion-icon name="arrow-forward-outline" aria-hidden="true"></ion-icon></span>
+                </div>
               </a>
             </li>
 
@@ -1030,10 +1141,13 @@
               <a>
                 <figure class="project-img">
                   <div class="project-item-icon-box"><ion-icon name="eye-outline"></ion-icon></div>
-                  <img src="./assets/images/rental-mobil.webp" alt="orizon" loading="lazy">
+                  <img src="./assets/images/rental-mobil.webp" alt="Website Rental Mobil Online (Laravel dan Bootstrap)" loading="lazy">
                 </figure>
                 <h3 class="project-title">Website Rental Mobil Online (Laravel dan Bootstrap)</h3>
-                <p class="project-category">PHP (Laravel)</p>
+                <div class="project-foot">
+                  <p class="project-category">PHP (Laravel)</p>
+                  <span class="project-more">View details <ion-icon name="arrow-forward-outline" aria-hidden="true"></ion-icon></span>
+                </div>
               </a>
             </li>
 
@@ -1045,10 +1159,13 @@
               <a>
                 <figure class="project-img">
                   <div class="project-item-icon-box"><ion-icon name="eye-outline"></ion-icon></div>
-                  <img src="./assets/images/Web Baznas Kota Padang.PNG" alt="orizon" loading="lazy">
+                  <img src="./assets/images/Web Baznas Kota Padang.PNG" alt="Merancang Website Baznas Kota Padang (PHP Native dan Bootstrap)" loading="lazy">
                 </figure>
                 <h3 class="project-title">Merancang Website Baznas Kota Padang (PHP Native dan Bootstrap)</h3>
-                <p class="project-category">PHP Native</p>
+                <div class="project-foot">
+                  <p class="project-category">PHP Native</p>
+                  <span class="project-more">View details <ion-icon name="arrow-forward-outline" aria-hidden="true"></ion-icon></span>
+                </div>
               </a>
             </li>
 
@@ -1060,10 +1177,13 @@
               <a>
                 <figure class="project-img">
                   <div class="project-item-icon-box"><ion-icon name="eye-outline"></ion-icon></div>
-                  <img src="./assets/images/Website Praktek Dokter.PNG" alt="orizon" loading="lazy">
+                  <img src="./assets/images/Website Praktek Dokter.PNG" alt="Merancang Website Praktek Dokter (PHP Native & AJAX)" loading="lazy">
                 </figure>
                 <h3 class="project-title">Merancang Website Praktek Dokter (PHP Native & AJAX)</h3>
-                <p class="project-category">PHP Native</p>
+                <div class="project-foot">
+                  <p class="project-category">PHP Native</p>
+                  <span class="project-more">View details <ion-icon name="arrow-forward-outline" aria-hidden="true"></ion-icon></span>
+                </div>
               </a>
             </li>
 
@@ -1075,10 +1195,13 @@
               <a>
                 <figure class="project-img">
                   <div class="project-item-icon-box"><ion-icon name="eye-outline"></ion-icon></div>
-                  <img src="./assets/images/Merancang Website Penjualan Obat untuk Apotek.jpg" alt="orizon" loading="lazy">
+                  <img src="./assets/images/Merancang Website Penjualan Obat untuk Apotek.jpg" alt="Merancang Website Penjualan Obat untuk Apotek (PHP Native & AJAX)" loading="lazy">
                 </figure>
                 <h3 class="project-title">Merancang Website Penjualan Obat untuk Apotek (PHP Native & AJAX)</h3>
-                <p class="project-category">PHP Native</p>
+                <div class="project-foot">
+                  <p class="project-category">PHP Native</p>
+                  <span class="project-more">View details <ion-icon name="arrow-forward-outline" aria-hidden="true"></ion-icon></span>
+                </div>
               </a>
             </li>
           </ul>
@@ -1093,10 +1216,10 @@
         </header>
         <section class="blog-posts">
           <ul class="blog-posts-list">
-            <li class="blog-post-item">
+            <li class="blog-post-item" data-title="Sertifikat Pelatihan Kerja Web Programming" data-category-label="LPK Mediatama Web Indonesia" data-imgs="./assets/images/1693492367652.jpg" data-desc="Certificate issued by LPK Mediatama Web Indonesia in 2023.">
               <a>
                 <figure class="blog-banner-box">
-                  <img src="./assets/images/1693492367652.jpg" loading="lazy">
+                  <img src="./assets/images/1693492367652.jpg" alt="Sertifikat Pelatihan Kerja Web Programming" loading="lazy">
                 </figure>
                 <div class="blog-content">
                   <div class="blog-meta">
@@ -1105,14 +1228,15 @@
                     <time datetime="2023">2023</time>
                   </div>
                   <h3 class="h4 blog-item-title">Sertifikat Pelatihan Kerja Web Programming</h3>
+                  <span class="cert-more">View certificate <ion-icon name="expand-outline" aria-hidden="true"></ion-icon></span>
                 </div>
               </a>
             </li>
 
-            <li class="blog-post-item">
+            <li class="blog-post-item" data-title="Sertifikat Microsoft Word Administrasi Perkantoran" data-category-label="L.A Academy" data-imgs="./assets/images/1696517363690.jpg" data-desc="Certificate issued by L.A Academy in 2023.">
               <a>
                 <figure class="blog-banner-box">
-                  <img src="./assets/images/1696517363690.jpg" loading="lazy">
+                  <img src="./assets/images/1696517363690.jpg" alt="Sertifikat Microsoft Word Administrasi Perkantoran" loading="lazy">
                 </figure>
                 <div class="blog-content">
                   <div class="blog-meta">
@@ -1121,14 +1245,15 @@
                     <time datetime="2023">2023</time>
                   </div>
                   <h3 class="h4 blog-item-title">Sertifikat Microsoft Word Administrasi Perkantoran</h3>
+                  <span class="cert-more">View certificate <ion-icon name="expand-outline" aria-hidden="true"></ion-icon></span>
                 </div>
               </a>
             </li>
 
-            <li class="blog-post-item">
+            <li class="blog-post-item" data-title="Sertifikat Kompetensi Keahlian Teknik Komputer dan Jaringan" data-category-label="Universitas Negeri Padang" data-imgs="./assets/images/1684662947538.jpg" data-desc="Certificate issued by Universitas Negeri Padang in 2023.">
               <a>
                 <figure class="blog-banner-box">
-                  <img src="./assets/images/1684662947538.jpg" loading="lazy">
+                  <img src="./assets/images/1684662947538.jpg" alt="Sertifikat Kompetensi Keahlian Teknik Komputer dan Jaringan" loading="lazy">
                 </figure>
                 <div class="blog-content">
                   <div class="blog-meta">
@@ -1137,6 +1262,7 @@
                     <time datetime="2023">2023</time>
                   </div>
                   <h3 class="h4 blog-item-title">Sertifikat Kompetensi Keahlian Teknik Komputer dan Jaringan</h3>
+                  <span class="cert-more">View certificate <ion-icon name="expand-outline" aria-hidden="true"></ion-icon></span>
                 </div>
               </a>
             </li>
