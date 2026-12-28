@@ -92,6 +92,10 @@ const filterFunc = function (selectedValue) {
 
   }
 
+  // Carousel HP: mulai lagi dari kartu pertama
+  document.querySelectorAll(".project-list").forEach(function (l) { l.scrollLeft = 0; });
+  if (typeof refreshCarousels === "function") requestAnimationFrame(refreshCarousels);
+
 }
 
 // add event in all filter button items for large screen
@@ -160,6 +164,7 @@ navigationLinks.forEach(function (link) {
     });
 
     window.scrollTo(0, 0);
+    if (typeof refreshCarousels === "function") requestAnimationFrame(refreshCarousels);
   });
 });
 
@@ -257,106 +262,6 @@ document.addEventListener('mousemove', (e) => {
   document.body.style.setProperty('--mouse-y', e.clientY + 'px');
 });
 
-
-// Animasi Cursor Mouse
-const dot  = document.querySelector('.cursor-dot');
-const ring = document.querySelector('.cursor-ring');
-
-let mouseX = 0, mouseY = 0;
-let ringX  = 0, ringY  = 0;
-
-// Perangkat sentuh (HP/tablet) tidak butuh cursor custom
-const isTouch = window.matchMedia('(hover: none)').matches;
-if (isTouch) {
-  dot.style.display  = 'none';
-  ring.style.display = 'none';
-} else {
-  // Sembunyikan dulu sampai mouse pertama kali bergerak (hindari titik di pojok kiri atas)
-  dot.style.opacity  = '0';
-  ring.style.opacity = '0';
-}
-
-// Posisi dot langsung ikut mouse
-document.addEventListener('mousemove', (e) => {
-  mouseX = e.clientX;
-  mouseY = e.clientY;
-  dot.style.left = mouseX + 'px';
-  dot.style.top  = mouseY + 'px';
-  dot.style.opacity  = '1';
-  ring.style.opacity = '1';
-});
-
-// Ring ngikut dengan animasi smooth (lerp)
-function animateRing() {
-  ringX += (mouseX - ringX) * 0.12;
-  ringY += (mouseY - ringY) * 0.12;
-  ring.style.left = ringX + 'px';
-  ring.style.top  = ringY + 'px';
-  requestAnimationFrame(animateRing);
-}
-animateRing();
-
-// Efek hover pada elemen interaktif
-const hoverTargets = document.querySelectorAll('a, button, .project-item, [data-filter-btn]');
-hoverTargets.forEach(el => {
-  el.addEventListener('mouseenter', () => {
-    dot.classList.add('hovered');
-    ring.classList.add('hovered');
-  });
-  el.addEventListener('mouseleave', () => {
-    dot.classList.remove('hovered');
-    ring.classList.remove('hovered');
-  });
-});
-
-// Sembunyikan saat keluar window
-document.addEventListener('mouseleave', () => {
-  dot.style.opacity  = '0';
-  ring.style.opacity = '0';
-});
-document.addEventListener('mouseenter', () => {
-  dot.style.opacity  = '1';
-  ring.style.opacity = '1';
-});
-
-let lastTrail = 0;
-document.addEventListener('mousemove', (e) => {
-  // Batasi pembuatan partikel (tiap 40ms) & matikan di perangkat sentuh
-  const now = performance.now();
-  if (isTouch || now - lastTrail < 40) return;
-  lastTrail = now;
-
-  const particle = document.createElement('div');
-  particle.style.cssText = `
-    position: fixed;
-    left: ${e.clientX}px;
-    top: ${e.clientY}px;
-    width: 6px;
-    height: 6px;
-    background: #f5c518;
-    border-radius: 50%;
-    pointer-events: none;
-    z-index: 99997;
-    transform: translate(-50%, -50%);
-    transition: all 0.6s ease;
-    opacity: 0.8;
-  `;
-  document.body.appendChild(particle);
-
-  // Animasi partikel menghilang
-  requestAnimationFrame(() => {
-    particle.style.transform = `translate(
-      calc(-50% + ${(Math.random() - 0.5) * 40}px),
-      calc(-50% + ${(Math.random() - 0.5) * 40}px)
-    )`;
-    particle.style.opacity = '0';
-    particle.style.width   = '2px';
-    particle.style.height  = '2px';
-  });
-
-  // Hapus dari DOM setelah animasi selesai
-  setTimeout(() => particle.remove(), 600);
-});
 
   const loaderWrapper = document.getElementById('loaderWrapper');
   const loaderBar     = document.getElementById('loaderBar');
@@ -684,3 +589,54 @@ function initMainParticles() {
 
   host.classList.add('is-ready'); // fade-in halus
 }
+
+
+// ── HP: Project & Certificate bisa digeser ke samping (carousel) ──
+function refreshCarousels() {
+  document.querySelectorAll('.project-list, .blog-posts-list').forEach(function (l) {
+    if (l._carouselUpdate) l._carouselUpdate();
+  });
+}
+
+(function initCarousels() {
+  document.querySelectorAll('.project-list, .blog-posts-list').forEach(function (list) {
+    const meta = document.createElement('div');
+    meta.className = 'carousel-meta';
+    meta.setAttribute('aria-hidden', 'true');
+    meta.innerHTML = '<span class="carousel-count"></span><span class="carousel-bar"><span class="carousel-bar-fill"></span></span>';
+    list.insertAdjacentElement('afterend', meta);
+
+    const count = meta.querySelector('.carousel-count');
+    const fill = meta.querySelector('.carousel-bar-fill');
+    let ticking = false;
+
+    function update() {
+      ticking = false;
+
+      // Kartu yang sedang tampil (project yang terfilter tidak dihitung)
+      const cards = Array.from(list.children).filter(function (el) {
+        return !el.classList.contains('project-item') || el.classList.contains('active');
+      });
+      if (!cards.length) { count.textContent = ''; fill.style.width = '0'; return; }
+
+      // Kartu yang paling dekat dengan tepi kiri = kartu "saat ini"
+      const left = list.getBoundingClientRect().left;
+      let index = 0, best = Infinity;
+      cards.forEach(function (el, i) {
+        const d = Math.abs(el.getBoundingClientRect().left - left);
+        if (d < best) { best = d; index = i; }
+      });
+      count.textContent = (index + 1) + ' / ' + cards.length;
+
+      const total = list.scrollWidth || 1;
+      fill.style.width = Math.min(100, ((list.scrollLeft + list.clientWidth) / total) * 100) + '%';
+    }
+
+    list._carouselUpdate = update;
+    list.addEventListener('scroll', function () {
+      if (!ticking) { ticking = true; requestAnimationFrame(update); }
+    }, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+  });
+})();

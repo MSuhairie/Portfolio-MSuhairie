@@ -2159,51 +2159,6 @@ textarea.form-input::-webkit-resizer { display: none; }
   }
 }
 
-/* Sembunyikan cursor default */
-* { cursor: none !important; }
-
-/* Titik kecil di tengah */
-.cursor-dot {
-  width: 8px;
-  height: 8px;
-  background: #f5c518;
-  border-radius: 50%;
-  position: fixed;
-  top: 0; left: 0;
-  pointer-events: none;
-  z-index: 99999;
-  transform: translate(-50%, -50%);
-  transition: width 0.2s, height 0.2s, background 0.2s;
-}
-
-/* Lingkaran luar yang ngikut dengan delay */
-.cursor-ring {
-  width: 36px;
-  height: 36px;
-  border: 2px solid rgba(245, 197, 24, 0.6);
-  border-radius: 50%;
-  position: fixed;
-  top: 0; left: 0;
-  pointer-events: none;
-  z-index: 99998;
-  transform: translate(-50%, -50%);
-  transition: width 0.3s, height 0.3s, border-color 0.3s;
-}
-
-/* Efek hover di atas elemen yang bisa diklik */
-.cursor-dot.hovered {
-  width: 12px;
-  height: 12px;
-  background: #fff;
-}
-
-.cursor-ring.hovered {
-  width: 56px;
-  height: 56px;
-  border-color: rgba(245, 197, 24, 0.9);
-  background: rgba(245, 197, 24, 0.05);
-}
-
 /* ── LOADING SCREEN ── */
 .loader-wrapper {
   position: fixed;
@@ -2481,12 +2436,6 @@ body.light-mode .marquee-item:hover span {
 /* Marquee: pakai margin (bukan gap) supaya loop -50% pas & tidak "loncat" */
 .marquee-track { gap: 0; }
 .marquee-item  { margin-right: 16px; }
-
-/* Perangkat sentuh: pakai cursor bawaan, cursor custom dimatikan */
-@media (hover: none) {
-  * { cursor: auto !important; }
-  .cursor-dot, .cursor-ring { display: none !important; }
-}
 
 /* Hormati pengaturan "reduce motion" di perangkat pengguna */
 @media (prefers-reduced-motion: reduce) {
@@ -3168,9 +3117,16 @@ body.light-mode .marquee-item:hover span {
   margin-bottom: 26px;
 }
 
-.filter-item { flex: 0 0 auto; }
+.filter-item {
+  display: block;
+  flex: 0 0 auto;
+  min-width: 0;
+  max-width: 100%;
+}
 
 .filter-item button {
+  width: max-content;
+  max-width: 100%;
   white-space: nowrap;
   display: inline-flex;
   align-items: center;
@@ -3555,7 +3511,7 @@ body.light-mode .marquee-item:hover span {
   position: fixed;
   inset: 0;
   z-index: -1;            /* di belakang semua kartu, di atas warna latar */
-  pointer-events: none;   /* tidak menghalangi klik / cursor custom */
+  pointer-events: none;   /* tidak menghalangi klik */
   opacity: 0;
   transition: opacity 1.4s ease;
 }
@@ -3566,4 +3522,266 @@ body.light-mode .marquee-item:hover span {
 
 @media (prefers-reduced-motion: reduce) {
   #particles-js { transition: none; }
+}
+
+/* =====================================================
+   HP: tidak bisa tergeser ke samping + pilihan kategori
+   ===================================================== */
+
+/* Halaman tidak boleh bisa digeser horizontal */
+html { overflow-x: clip; }
+
+/* Kolom grid tidak boleh melebar mengikuti isi (penyebab umum geser ke samping) */
+
+.project-list,
+.blog-posts-list { grid-template-columns: minmax(0, 1fr); }
+
+.project-item,
+.blog-post-item,
+.project-item > a,
+.blog-post-item > a { min-width: 0; }
+
+@media (min-width: 580px) {
+  .project-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* Pilihan kategori: pill langsung (menggantikan dropdown "Select Category") */
+.filter-select-box { display: none !important; }
+
+.filter-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 26px;
+}
+
+@media (max-width: 579px) {
+  .filter-item button {
+    min-height: 42px;
+    padding: 8px 10px 8px 18px;
+    font-size: 14.5px;
+  }
+}
+
+
+/* =====================================================
+   HP (< 580px): Project & Certificate = carousel geser ke samping
+   ===================================================== */
+
+.carousel-meta { display: none; }
+
+@media (max-width: 579px) {
+  .project-list,
+  .blog-posts-list {
+    display: flex;
+    align-items: stretch;
+    gap: 14px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 6px 0 22px;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+  }
+
+  .project-list::-webkit-scrollbar,
+  .blog-posts-list::-webkit-scrollbar { display: none; }
+
+  /* Lebar kartu 84%: kartu berikutnya mengintip sebagai petunjuk "geser" */
+  .project-item.active,
+  .blog-post-item {
+    flex: 0 0 84%;
+    scroll-snap-align: start;
+  }
+
+  /* Penunjuk posisi: "3 / 12" + bar progres */
+  .carousel-meta {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin: -6px 0 6px;
+  }
+
+  .carousel-count {
+    flex-shrink: 0;
+    min-width: 46px;
+    font-size: 13px;
+    font-weight: var(--fw-500);
+    color: var(--orange-yellow-crayola);
+  }
+
+  .carousel-bar {
+    flex: 1;
+    height: 4px;
+    border-radius: 4px;
+    background: var(--jet);
+    overflow: hidden;
+  }
+
+  .carousel-bar-fill {
+    display: block;
+    width: 0;
+    height: 100%;
+    border-radius: inherit;
+    background: var(--text-gradient-yellow);
+    transition: width 0.15s linear;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .carousel-bar-fill { transition: none; }
+}
+
+/* =====================================================
+   POINTER MOUSE: kursor SVG bertema emas
+   (murni CSS: tanpa JavaScript, tanpa delay, tetap kursor asli browser)
+   ===================================================== */
+:root {
+  --cursor-arrow: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2726%27%20height%3D%2726%27%20viewBox%3D%270%200%2026%2026%27%3E%3Cpath%20d%3D%27M4%202.5v17.2l4.6-4.3%203.3%207.2%203-1.4-3.2-7%206.3-.2z%27%20fill%3D%27%23ffdb70%27%20stroke%3D%27%230f0f0f%27%20stroke-width%3D%271.5%27%20stroke-linejoin%3D%27round%27%2F%3E%3C%2Fsvg%3E") 4 3, auto;
+  --cursor-link:  url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2732%27%20height%3D%2732%27%20viewBox%3D%270%200%2032%2032%27%3E%3Ccircle%20cx%3D%2716%27%20cy%3D%2716%27%20r%3D%2711%27%20fill%3D%27none%27%20stroke%3D%27%230f0f0f%27%20stroke-opacity%3D%27.55%27%20stroke-width%3D%273%27%2F%3E%3Ccircle%20cx%3D%2716%27%20cy%3D%2716%27%20r%3D%2710%27%20fill%3D%27%23ffdb70%27%20fill-opacity%3D%27.22%27%20stroke%3D%27%23ffdb70%27%20stroke-width%3D%272%27%2F%3E%3Ccircle%20cx%3D%2716%27%20cy%3D%2716%27%20r%3D%272.6%27%20fill%3D%27%23ffdb70%27%2F%3E%3C%2Fsvg%3E") 16 16, pointer;
+}
+
+html, body { cursor: var(--cursor-arrow); }
+
+a, button, label, select, summary, [role="button"],
+.project-item, .blog-post-item, .navbar-link, .filter-item button, .theme-toggle {
+  cursor: var(--cursor-link);
+}
+
+/* =====================================================
+   SIDEBAR: DAFTAR KONTAK & IKON SOSIAL
+   ===================================================== */
+
+/* Garis pemisah memudar di ujung-ujungnya */
+.sidebar-info_more .separator {
+  background: linear-gradient(90deg, transparent, var(--jet) 18%, var(--jet) 82%, transparent);
+}
+
+.contacts-list {
+  gap: 8px;
+  margin-inline: -10px; /* ikon sejajar dengan foto & ikon sosial; area hover menjorok keluar sedikit */
+}
+
+/* Tiap kontak = baris dengan area sentuh luas, menyala halus saat di-hover */
+.contact-item {
+  gap: 12px;
+  padding: 10px;
+  border: 1px solid transparent;
+  border-radius: 14px;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.contact-item:hover,
+.contact-item:focus-within {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+.contacts-list .icon-box {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  font-size: 18px;
+}
+
+.contact-item:hover .icon-box::before,
+.contact-item:focus-within .icon-box::before {
+  background: hsl(45, 38%, 17%);
+}
+
+.contact-info {
+  flex: 1 1 auto;
+  width: auto;
+  max-width: none;
+  min-width: 0;
+}
+
+.contact-title {
+  margin-bottom: 1px;
+  font-size: 11px;
+  letter-spacing: 0.6px;
+  color: hsl(0, 0%, 70%);
+}
+
+.contact-info :is(.contact-link, time, address) {
+  display: block;
+  font-size: 14px;
+  line-height: 1.45;
+  font-weight: var(--fw-300);
+  color: var(--white-2);
+}
+
+a.contact-link { transition: color 0.2s ease; }
+a.contact-link:hover { color: var(--orange-yellow-crayola); }
+
+/* Ikon sosial: empat kotak sama besar */
+.social-list {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  padding: 0;
+}
+
+.social-item { display: block; }
+
+.social-item .social-link {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 44px;
+  padding: 0;
+  font-size: 20px;
+  color: hsl(0, 0%, 82%);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  transition: color 0.2s ease, background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.social-item .social-link:hover,
+.social-item .social-link:focus-visible {
+  color: hsl(240, 2%, 12%);
+  background: var(--orange-yellow-crayola);
+  border-color: transparent;
+  transform: translateY(-2px);
+  outline: none;
+}
+
+/* Tablet (580px ke atas): ikon sosial tidak melebar berlebihan */
+@media (min-width: 580px) {
+  .social-list {
+    max-width: 360px;
+    margin-inline: auto;
+  }
+}
+
+/* Tablet lebar (768 - 1249px): kontak dua kolom, jarak rapat */
+@media (min-width: 768px) and (max-width: 1249px) {
+  .contacts-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+}
+
+/* Desktop: sidebar sedikit lebih ramping di sisi supaya email muat satu baris */
+@media (min-width: 1250px) {
+  .sidebar { padding-left: 22px; padding-right: 22px; }
+  .contacts-list { gap: 6px; }
+}
+
+/* HP & tablet: batas tinggi sidebar saat kontak dibuka disesuaikan dengan baris baru */
+@media (max-width: 579px) {
+  .sidebar.active { max-height: 760px; }
+}
+
+@media (min-width: 580px) and (max-width: 1249px) {
+  .sidebar.active { max-height: 680px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contact-item,
+  a.contact-link,
+  .social-item .social-link { transition: none; }
 }
