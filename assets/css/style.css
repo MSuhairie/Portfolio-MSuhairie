@@ -3785,3 +3785,65 @@ a.contact-link:hover { color: var(--orange-yellow-crayola); }
   a.contact-link,
   .social-item .social-link { transition: none; }
 }
+
+/* =====================================================
+   KONTAK DI SIDEBAR: diblur, muncul saat hover / ketuk
+   (bukan link: tidak bisa diklik)
+   ===================================================== */
+
+.contact-info :is(.contact-link, time, address) {
+  filter: blur(6px);
+  user-select: none;
+  -webkit-user-select: none;
+  transition: filter 0.3s ease;
+}
+
+/* Muncul: saat difokus (keyboard) atau setelah diketuk */
+.contact-item:focus-within .contact-info :is(.contact-link, time, address),
+.contact-item.is-revealed .contact-info :is(.contact-link, time, address) {
+  filter: none;
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+/* Muncul: saat kursor diarahkan (hanya perangkat dengan mouse;
+   di layar sentuh hover suka "menempel", jadi memakai ketukan) */
+@media (hover: hover) {
+  .contact-item:hover .contact-info :is(.contact-link, time, address) {
+    filter: none;
+    user-select: text;
+    -webkit-user-select: text;
+  }
+}
+
+/* Teks tidak boleh terpotong di tepi (blur butuh ruang) */
+.contact-info .contact-link {
+  overflow: visible;
+  text-overflow: clip;
+}
+
+.contact-item { outline: none; }
+
+.contact-item:focus-visible {
+  border-color: hsla(45, 100%, 72%, 0.55);
+}
+
+/* Petunjuk "ketuk untuk menampilkan": hanya di layar sentuh */
+.contact-hint { display: none; }
+
+@media (hover: none) {
+  .contact-hint {
+    display: block;
+    flex-shrink: 0;
+    font-size: 18px;
+    color: hsl(0, 0%, 62%);
+    transition: opacity 0.2s ease;
+  }
+
+  .contact-item.is-revealed .contact-hint { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contact-info :is(.contact-link, time, address),
+  .contact-hint { transition: none; }
+}

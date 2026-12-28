@@ -640,3 +640,23 @@ function refreshCarousels() {
     update();
   });
 })();
+
+
+// ── SIDEBAR: kontak diblur, ketuk / Enter untuk menampilkan (hover diurus CSS) ──
+(function initContactReveal() {
+  document.querySelectorAll('.contact-item').forEach(function (item) {
+    let timer;
+
+    item.addEventListener('click', function () {
+      const show = !item.classList.contains('is-revealed');
+      item.classList.toggle('is-revealed', show);
+      clearTimeout(timer);
+      // Otomatis diblur lagi setelah 8 detik
+      if (show) timer = setTimeout(function () { item.classList.remove('is-revealed'); }, 8000);
+    });
+
+    item.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); item.click(); }
+    });
+  });
+})();
