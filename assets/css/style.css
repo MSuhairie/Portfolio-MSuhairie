@@ -3867,3 +3867,18 @@ a.contact-link:hover { color: var(--orange-yellow-crayola); }
   margin-top: 4px;
   color: hsl(0, 0%, 72%);
 }
+
+/* ── Popup project: gambar tampil utuh (tidak dipotong) ── */
+.project-modal-box {
+  max-height: 92vh;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+.modal-slideshow {
+  height: auto;
+  aspect-ratio: 16 / 9;              /* diganti otomatis mengikuti gambar oleh script.js */
+  max-height: min(58vh, 460px);      /* di layar pendek, gambar mengecil (tetap utuh) */
+}
+
+.modal-slideshow .slide img { object-fit: contain; }

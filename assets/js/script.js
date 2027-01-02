@@ -201,6 +201,18 @@ function buildSlides(imgs) {
     dotsWrap.appendChild(dot);
   });
 
+  // Bentuk kotak gambar mengikuti gambar pertama, supaya tidak ada bagian yang terpotong
+  slideshow.style.removeProperty('aspect-ratio');
+  if (imgs[0]) {
+    const probe = new Image();
+    probe.onload = function () {
+      if (!probe.naturalWidth || !probe.naturalHeight) return;
+      const ratio = Math.min(2.4, Math.max(1.2, probe.naturalWidth / probe.naturalHeight));
+      slideshow.style.aspectRatio = ratio.toFixed(3);
+    };
+    probe.src = imgs[0];
+  }
+
   // Sembunyikan tombol kalau cuma 1 foto
   const single = imgs.length <= 1;
   prevBtn.style.display = single ? 'none' : 'flex';
