@@ -1,0 +1,14 @@
+group,group_icon,category,icon,level,tags,description,visible
+Language,language-outline,Bahasa Indonesia,chatbubble-ellipses-outline,100,,,yes
+Language,language-outline,English,chatbubble-ellipses-outline,90,,,yes
+My skills,construct-outline,Backend,server-outline,99,"PHP (Native, CodeIgniter, Laravel)|Node Js|TypeScript|Java (Spring Boot)|Golang (Gin Framework)",,yes
+My skills,construct-outline,Frontend,browsers-outline,95,Angular JS|Vue JS|Bootstrap|Tailwind CSS|AJAX,,yes
+My skills,construct-outline,Database,layers-outline,100,MySQL|PostgreSQL|Query SQL|Database Design|Relationships between tables,,yes
+My skills,construct-outline,API & Authentication,key-outline,100,RESTful API|JWT (JSON Web Token)|Postman,,yes
+My skills,construct-outline,Version Control & Collaboration,git-branch-outline,100,Git|GitHub|GitLab,,yes
+My skills,construct-outline,Supporting Tools,construct-outline,100,Postman|Visual Studio Code|Power BI|Looker Studio,,yes
+My skills,construct-outline,DevOps & Deployment,cloud-upload-outline,100,Docker|CPanel|FTP|VPS Deployment|Shared Hosting,,yes
+My skills,construct-outline,Microsoft Office,document-text-outline,100,Word|Excel|PowerPoint,,yes
+My skills,construct-outline,Design & UI/UX,color-palette-outline,90,CorelDRAW X7|Figma|Canva,,yes
+My skills,construct-outline,Networking & Infrastructure,wifi-outline,90,,"Installation, configuration, and troubleshooting of LAN and Wi-Fi networks, including basic cabling and network device management.",yes
+My skills,construct-outline,Hardware & IT Support,hardware-chip-outline,90,,"Computer and printer troubleshooting, operating system reinstallation, and hardware maintenance to ensure seamless daily business operations.",yes

@@ -1,0 +1,19 @@
+name,image,style,visible
+PHP,./assets/images/php.png,mid,yes
+Laravel,./assets/images/laravel.png,,yes
+Golang,./assets/images/golang.png,,yes
+Spring Boot,./assets/images/spring.png,,yes
+CodeIgniter,./assets/images/codeigniter.png,,yes
+JavaScript,./assets/images/js.png,,yes
+Angular JS,./assets/images/angular.png,,yes
+Vue JS,./assets/images/vue.png,,yes
+Node JS,./assets/images/node.png,,yes
+TypeScript,./assets/images/typescript.png,,yes
+MySQL,./assets/images/mysql.png,dark,yes
+PostgreSQL,./assets/images/postgresql.png,dark,yes
+Flutter,./assets/images/flutter.png,,yes
+React JS,./assets/images/react.png,,yes
+Bootstrap,./assets/images/boostrap.png,,yes
+Tailwind CSS,./assets/images/tailwindcss.png,,yes
+Postman,./assets/images/postman.png,,yes
+Docker,./assets/images/docker.png,,yes

@@ -225,7 +225,7 @@ let lastFocus = null;
 // Kartu project DAN sertifikat membuka popup yang sama
 document.querySelectorAll('.project-item, .blog-post-item').forEach(item => {
   item.addEventListener('click', function () {
-    const imgs = (this.dataset.imgs || this.dataset.img || '').split(',').map(s => s.trim()).filter(Boolean);
+    const imgs = (this.dataset.imgs || this.dataset.img || '').split('|').map(s => s.trim()).filter(Boolean);
     buildSlides(imgs);
 
     // Sertifikat ditampilkan utuh (contain), project dipotong rapi (cover)
@@ -316,15 +316,11 @@ document.addEventListener('mousemove', (e) => {
   setTimeout(hideLoader, 5000);
 
   // ── TYPING EFFECT ──
-const typingTexts = [
-  "Fullstack Developer",
-  "Analyst Programmer",
-  "Web Programmer",
-  "Software Engineer",
-  "IT Programmer",
-  "IT Support",
-  "Data Analyst",
-];
+// Judul yang diketik diambil dari spreadsheet (tab "settings", baris "titles", dipisah tanda |).
+// Daftar di bawah hanya cadangan kalau data belum termuat.
+const typingTexts = (window.PORTFOLIO && window.PORTFOLIO.titles && window.PORTFOLIO.titles.length)
+  ? window.PORTFOLIO.titles
+  : ["Fullstack Developer"];
 
 let textIndex   = 0;
 let charIndex   = 0;

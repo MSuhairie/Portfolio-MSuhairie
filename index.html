@@ -30,6 +30,7 @@
   <meta name="twitter:image" content="https://portfolio-msuhairie.vercel.app/assets/images/og-image.jpg">
   <link rel="shortcut icon" href="./assets/images/logo.ico" type="image/x-icon">
   <link rel="stylesheet" href="./assets/css/style.css">
+  <link rel="preconnect" href="https://docs.google.com" crossorigin>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -104,11 +105,11 @@
     <aside class="sidebar" data-sidebar>
       <div class="sidebar-info">
         <figure class="avatar-box">
-          <img src="./assets/images/Frame7.jpg" alt="M. Suhairie" width="80" style="border-radius: 20%;">
+          <img id="profileAvatar" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="" width="80" style="border-radius: 20%;">
           <p class="open-badge open-badge--avatar"><span class="open-dot" aria-hidden="true"></span>Open to work</p>
         </figure>
         <div class="info-content">
-          <h1 class="name" title="M. Suhairie">M. SUHAIRIE</h1>
+          <h1 class="name" id="profileName"></h1>
           <!-- <p class="title">Fullstack Developer</p> -->
           <div class="title-row">
             <p class="title"><span id="typingText"></span><span class="typing-cursor">|</span></p>
@@ -124,84 +125,10 @@
 
       <div class="sidebar-info_more">
         <div class="separator"></div>
-        <ul class="contacts-list">
-          <li class="contact-item" tabindex="0" title="Arahkan kursor atau ketuk untuk menampilkan">
-            <div class="icon-box">
-              <ion-icon name="mail-outline"></ion-icon>
-            </div>
-            <div class="contact-info">
-              <p class="contact-title">Email</p>
-              <span class="contact-link">msuhairie255@<wbr>gmail.com</span>
-            </div>
-            <ion-icon name="eye-off-outline" class="contact-hint" aria-hidden="true"></ion-icon>
-          </li>
-
-          <li class="contact-item" tabindex="0" title="Arahkan kursor atau ketuk untuk menampilkan">
-            <div class="icon-box">
-              <ion-icon name="phone-portrait-outline"></ion-icon>
-            </div>
-            <div class="contact-info">
-              <p class="contact-title">Phone</p>
-              <span class="contact-link">+62 822-8540-9077</span>
-            </div>
-            <ion-icon name="eye-off-outline" class="contact-hint" aria-hidden="true"></ion-icon>
-          </li>
-
-          <li class="contact-item" tabindex="0" title="Arahkan kursor atau ketuk untuk menampilkan">
-            <div class="icon-box">
-              <ion-icon name="calendar-outline"></ion-icon>
-            </div>
-            <div class="contact-info">
-              <p class="contact-title">Date of Birth</p>
-              <time datetime="2001-09-25">Malaysia, 25 September 2001</time>
-            </div>
-            <ion-icon name="eye-off-outline" class="contact-hint" aria-hidden="true"></ion-icon>
-          </li>
-
-          <li class="contact-item" tabindex="0" title="Arahkan kursor atau ketuk untuk menampilkan">
-            <div class="icon-box">
-              <ion-icon name="location-outline"></ion-icon>
-            </div>
-            <div class="contact-info">
-              <p class="contact-title">Location</p>
-              <address>Area DKI Jakarta</address>
-            </div>
-            <ion-icon name="eye-off-outline" class="contact-hint" aria-hidden="true"></ion-icon>
-          </li>
-        </ul>
+        <ul class="contacts-list" id="contactsList"></ul>
 
         <div class="separator"></div>
-        <ul class="social-list">
-          <!-- <li class="social-item">
-            <a href="https://api.whatsapp.com/send?phone=6282285409077" class="social-link"  target='_blank'>
-              <ion-icon name="logo-whatsapp"></ion-icon>
-            </a>
-          </li> -->
-
-          <li class="social-item">
-            <a href="https://www.linkedin.com/in/msuhairie" class="social-link" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn">
-              <ion-icon name="logo-linkedin"></ion-icon>
-            </a>
-          </li>
-
-          <li class="social-item">
-            <a href="https://instagram.com/m_suhairie69" class="social-link" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram">
-              <ion-icon name="logo-instagram"></ion-icon>
-            </a>
-          </li>
-
-          <li class="social-item">
-            <a href="https://github.com/MSuhairie" class="social-link" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
-              <ion-icon name="logo-github"></ion-icon>
-            </a>
-          </li>
-
-          <li class="social-item">
-            <a href="https://gitlab.com/msuhairie" class="social-link" target="_blank" rel="noopener noreferrer" aria-label="GitLab" title="GitLab">
-              <ion-icon name="logo-gitlab"></ion-icon>
-            </a>
-          </li>
-        </ul>
+        <ul class="social-list" id="socialList"></ul>
       </div>
     </aside>
 
@@ -249,70 +176,31 @@
         </header>
 
         <section class="about-text" style="margin-bottom: 10px;">
-          <p>
-            IT professional with experience in full-stack web development, data processing, and dashboard reporting. Proficient in PHP, Laravel, Golang, Java Spring Boot, JavaScript, AngularJS, Vue.js, MySQL, PostgreSQL, Power BI, and Looker Studio. Strong analytical, problem-solving, and teamwork skills with a commitment to continuous learning and delivering efficient, user-friendly solutions.
-          </p>
+          <p id="aboutText"></p>
 
           <div class="btn-row">
-            <!-- Download CV: pilih bahasa -->
-            <div class="cv-dropdown btn-cv" data-cv-dropdown>
+            <!-- Download CV: pilihan file diambil dari tab "cv_files" di spreadsheet -->
+            <div class="cv-dropdown btn-cv" data-cv-dropdown id="cvDropdown">
               <button type="button" class="form-btn" aria-haspopup="true" aria-expanded="false" data-cv-toggle>
                 <ion-icon name="download-outline"></ion-icon>
                 <span>Download CV</span>
                 <ion-icon name="chevron-down-outline" class="cv-chevron"></ion-icon>
               </button>
-              <ul class="cv-menu" role="menu">
-                <li role="none">
-                  <a role="menuitem" href="assets/file/CV-M.%20SUHAIRIE.pdf" target="_blank" rel="noopener">
-                    <span class="cv-lang">English</span>
-                    <span class="cv-code">EN</span>
-                  </a>
-                </li>
-                <li role="none">
-                  <a role="menuitem" href="assets/file/CV%20M.%20SUHAIRIE.pdf" target="_blank" rel="noopener">
-                    <span class="cv-lang">Bahasa Indonesia</span>
-                    <span class="cv-code">ID</span>
-                  </a>
-                </li>
-              </ul>
+              <ul class="cv-menu" role="menu" id="cvMenu"></ul>
             </div>
 
-            <a href="https://drive.google.com/file/d/1PB0Svb5DgeXR3pb4NyIFUrTp0EsjWmNu/view?usp=sharing" target="_blank">
+            <a id="portfolioLink" href="#" target="_blank" rel="noopener">
               <button class="form-btn">
                 <ion-icon name="document-outline"></ion-icon>
-                <span>My Portofolio</span>
+                <span id="portfolioLabel">My Portfolio</span>
               </button>
             </a>
           </div>
         </section>
 
-        <section class="service">
+        <section class="service" id="serviceSection">
           <h3 class="h3 service-title">What i'm doing</h3>
-          <ul class="service-list">
-            <li class="service-item">
-              <div class="service-icon-box">
-                <img src="./assets/images/icon-dev.svg" alt="Web development icon" width="40">
-              </div>
-              <div class="service-content-box">
-                <h4 class="h4 service-item-title">Web development</h4>
-                <p class="service-item-text">
-                  High-quality development of sites at the Middle level.
-                </p>
-              </div>
-            </li>
-
-            <li class="service-item">
-              <div class="service-icon-box">
-                <img src="./assets/images/icon-design.svg" alt="design icon" width="40">
-              </div>
-              <div class="service-content-box">
-                <h4 class="h4 service-item-title">Web design</h4>
-                <p class="service-item-text">
-                  The most modern and Medium-quality design made at a Junior level.
-                </p>
-              </div>
-            </li>
-          </ul>
+          <ul class="service-list" id="serviceList"></ul>
         </section>
 
         <!-- testimonials -->
@@ -424,105 +312,12 @@
         </div>
 
         <!-- clients -->
-        <section class="clients">
+        <section class="clients" id="toolsSection">
           <h3 class="h3 clients-title">Language And Tools</h3>
 
           <div class="marquee-wrapper">
-            <div class="marquee-track">
-
-              <div class="marquee-item is-mid">
-                <img src="./assets/images/php.png" alt="PHP">
-                <span>PHP</span>
-              </div>
-
-              <div class="marquee-item">
-                <img src="./assets/images/laravel.png" alt="Laravel">
-                <span>Laravel</span>
-              </div>
-
-              <div class="marquee-item">
-                <img src="./assets/images/golang.png" alt="Golang">
-                <span>Golang</span>
-              </div>
-
-              <div class="marquee-item">
-                <img src="./assets/images/spring.png" alt="Spring Boot">
-                <span>Spring Boot</span>
-              </div>
-
-              <div class="marquee-item">
-                <img src="./assets/images/codeigniter.png" alt="CodeIgniter">
-                <span>CodeIgniter</span>
-              </div>
-
-              <div class="marquee-item">
-                <img src="./assets/images/js.png" alt="JavaScript">
-                <span>JavaScript</span>
-              </div>
-
-              <div class="marquee-item">
-                <img src="./assets/images/angular.png" alt="AngularJS">
-                <span>Angular JS</span>
-              </div>
-
-              <div class="marquee-item">
-                <img src="./assets/images/vue.png" alt="VueJS">
-                <span>Vue JS</span>
-              </div>
-
-              <div class="marquee-item">
-                <img src="./assets/images/node.png" alt="NodeJS">
-                <span>Node JS</span>
-              </div>
-
-              <div class="marquee-item">
-                <img src="./assets/images/typescript.png" alt="TypeScript">
-                <span>TypeScript</span>
-              </div>
-
-              <div class="marquee-item is-dark">
-                <img src="./assets/images/mysql.png" alt="MySQL">
-                <span>MySQL</span>
-              </div>
-
-              <div class="marquee-item is-dark">
-                <img src="./assets/images/postgresql.png" alt="PostgreSQL">
-                <span>PostgreSQL</span>
-              </div>
-
-              <div class="marquee-item">
-                <img src="./assets/images/flutter.png" alt="Flutter">
-                <span>Flutter</span>
-              </div>
-
-              <div class="marquee-item">
-                <img src="./assets/images/react.png" alt="React JS">
-                <span>React JS</span>
-              </div>
-
-              <div class="marquee-item">
-                <img src="./assets/images/boostrap.png" alt="Bootstrap">
-                <span>Bootstrap</span>
-              </div>
-
-              <div class="marquee-item">
-                <img src="./assets/images/tailwindcss.png" alt="Tailwind CSS">
-                <span>Tailwind CSS</span>
-              </div>
-
-              <div class="marquee-item">
-                <img src="./assets/images/postman.png" alt="Postman">
-                <span>Postman</span>
-              </div>
-
-              <div class="marquee-item">
-                <img src="./assets/images/docker.png" alt="Docker">
-                <span>Docker</span>
-              </div>
-
-            </div>
+            <div class="marquee-track" id="toolsTrack"></div>
           </div>
-
         </section>
 
         <!-- stats: angka dihitung otomatis oleh script.js dari isi halaman -->
@@ -551,404 +346,10 @@
         <header>
           <h2 class="h2 article-title">Resume</h2>
         </header>
-        <section class="timeline">
-          <div class="title-wrapper">
-            <div class="icon-box">
-              <ion-icon name="school-outline"></ion-icon>
-            </div>
-            <h3 class="h3">Education</h3>
-          </div>
 
-          <ol class="timeline-list">
-            <li class="timeline-item">
-              <h4 class="h4 timeline-item-title">Universitas Putra Indonesia YPTK Padang</h4>
-              <p class="timeline-role">S1 Information Systems</p>
-              <div class="timeline-meta">
-                <span class="timeline-chip timeline-chip--nowrap"><ion-icon name="calendar-outline" aria-hidden="true"></ion-icon>Jun 2019 – Feb 2023</span>
-                <span class="timeline-chip"><ion-icon name="location-outline" aria-hidden="true"></ion-icon>Padang, Indonesia</span>
-                <span class="timeline-chip timeline-chip--nowrap"><ion-icon name="star-outline" aria-hidden="true"></ion-icon>GPA 3.70 / 4.00</span>
-              </div>
-              <p class="timeline-text">Faculty of Computer Science</p>
-            </li>
-
-            <li class="timeline-item">
-              <h4 class="h4 timeline-item-title">SMK Negeri 1 Painan</h4>
-              <p class="timeline-role">Computer Network Engineering</p>
-              <div class="timeline-meta">
-                <span class="timeline-chip timeline-chip--nowrap"><ion-icon name="calendar-outline" aria-hidden="true"></ion-icon>Jul 2016 – May 2019</span>
-                <span class="timeline-chip"><ion-icon name="location-outline" aria-hidden="true"></ion-icon>Kabupaten Pesisir Selatan, Indonesia</span>
-              </div>
-            </li>
-          </ol>
-        </section>
-
-        <section class="timeline">
-          <div class="title-wrapper">
-            <div class="icon-box">
-              <ion-icon name="briefcase-outline"></ion-icon>
-            </div>
-            <h3 class="h3">Work Experience</h3>
-          </div>
-
-          <ol class="timeline-list">
-            <li class="timeline-item">
-              <h4 class="h4 timeline-item-title">PT. Indocyber Global TeknologI - Mandiri Utama Finance<span class="timeline-pill">Contract</span></h4>
-              <p class="timeline-role">Java Developer</p>
-              <div class="timeline-meta">
-                <span class="timeline-chip timeline-chip--nowrap"><ion-icon name="calendar-outline" aria-hidden="true"></ion-icon>Aug 2026 – <b><span>Now</span></b></span>
-                <span class="timeline-chip"><ion-icon name="location-outline" aria-hidden="true"></ion-icon>Jakarta, Indonesia</span>
-              </div>
-            </li>
-            <li class="timeline-item">
-              <h4 class="h4 timeline-item-title">PT. Jasamedika Saranatama - RSUD Sungai Dareh<span class="timeline-pill">Contract</span></h4>
-              <p class="timeline-role">Analyst Programmer</p>
-              <div class="timeline-meta">
-                <span class="timeline-chip timeline-chip--nowrap"><ion-icon name="calendar-outline" aria-hidden="true"></ion-icon>Apr 2024 – Mar 2026</span>
-                <span class="timeline-chip"><ion-icon name="location-outline" aria-hidden="true"></ion-icon>Bandung, Indonesia</span>
-              </div>
-            </li>
-
-            <li class="timeline-item">
-              <h4 class="h4 timeline-item-title">CV. Mediatama Web Indonesia <span class="timeline-pill">Contract</span></h4>
-              <p class="timeline-role">Web Programmer</p>
-              <div class="timeline-meta">
-                <span class="timeline-chip timeline-chip--nowrap"><ion-icon name="calendar-outline" aria-hidden="true"></ion-icon>Sep 2023 – Apr 2024</span>
-                <span class="timeline-chip"><ion-icon name="location-outline" aria-hidden="true"></ion-icon>Padang, Indonesia</span>
-              </div>
-            </li>
-
-            <li class="timeline-item">
-              <h4 class="h4 timeline-item-title">Dinas BPVP Padang Kemnaker <span class="timeline-pill">Internship</span></h4>
-              <p class="timeline-role">Web Programmer</p>
-              <div class="timeline-meta">
-                <span class="timeline-chip timeline-chip--nowrap"><ion-icon name="calendar-outline" aria-hidden="true"></ion-icon>Aug 2023 – Sep 2023</span>
-                <span class="timeline-chip"><ion-icon name="location-outline" aria-hidden="true"></ion-icon>Padang, Indonesia</span>
-              </div>
-            </li>
-
-            <li class="timeline-item">
-              <h4 class="h4 timeline-item-title">CV. Mediatama Web Indonesia x Dinas Kemnaker <span class="timeline-pill">Training</span></h4>
-              <p class="timeline-role">Web Programmer</p>
-              <div class="timeline-meta">
-                <span class="timeline-chip timeline-chip--nowrap"><ion-icon name="calendar-outline" aria-hidden="true"></ion-icon>Jul 2023 – Aug 2023</span>
-                <span class="timeline-chip"><ion-icon name="location-outline" aria-hidden="true"></ion-icon>Padang, Indonesia</span>
-              </div>
-            </li>
-
-            <li class="timeline-item">
-              <h4 class="h4 timeline-item-title">Klinik Mitra Sandona <span class="timeline-pill">Internship</span></h4>
-              <p class="timeline-role">IT Programmer</p>
-              <div class="timeline-meta">
-                <span class="timeline-chip timeline-chip--nowrap"><ion-icon name="calendar-outline" aria-hidden="true"></ion-icon>Jul 2022 – Jan 2023</span>
-                <span class="timeline-chip"><ion-icon name="location-outline" aria-hidden="true"></ion-icon>Padang, Indonesia</span>
-              </div>
-            </li>
-
-            <li class="timeline-item">
-              <h4 class="h4 timeline-item-title">Dinas Kementerian Komunikasi dan Digital <span class="timeline-pill">Internship</span></h4>
-              <p class="timeline-role">IT Support</p>
-              <div class="timeline-meta">
-                <span class="timeline-chip timeline-chip--nowrap"><ion-icon name="calendar-outline" aria-hidden="true"></ion-icon>Mar 2018 – Jun 2018</span>
-                <span class="timeline-chip"><ion-icon name="location-outline" aria-hidden="true"></ion-icon>Kabupaten Pesisir Selatan, Indonesia</span>
-              </div>
-            </li>
-          </ol>
-        </section>
-
-        <section class="timeline">
-          <div class="title-wrapper">
-            <div class="icon-box">
-              <ion-icon name="people-outline"></ion-icon>
-            </div>
-            <h3 class="h3">Organizational Experience</h3>
-          </div>
-
-          <ol class="timeline-list">
-            <li class="timeline-item">
-              <h4 class="h4 timeline-item-title">UKM-IT Cybernetix</h4>
-              <p class="timeline-role">Staff Infokom</p>
-              <div class="timeline-meta">
-                <span class="timeline-chip timeline-chip--nowrap"><ion-icon name="calendar-outline" aria-hidden="true"></ion-icon>Nov 2019 – Jun 2022</span>
-                <span class="timeline-chip"><ion-icon name="business-outline" aria-hidden="true"></ion-icon>Universitas Putra Indonesia YPTK Padang, Indonesia</span>
-              </div>
-              <!-- <p class="timeline-text" align="justify">
-                • Coordinate and implement the preparation of activity programs<br>
-                • Design and compile official letters and event activity proposals<br>
-                • Monitor and evaluate the implementation of activity programs<br>
-                • Determine strategies and action plans<br>
-                • Assist in the management and maintenance of IT systems and support technical needs during the
-                implementation of activities and events.<br>
-                • Collaborate with the team in the development and resolution of technical problems to ensure smooth IT
-                operations in the organization's environment.
-              </p> -->
-            </li>
-          </ol>
-        </section>
-
-        <!-- <section class="timeline">
-          <div class="title-wrapper">
-            <div class="icon-box">
-              <ion-icon name="newspaper-outline"></ion-icon>
-            </div>
-            <h3 class="h3">Certificate Of Expertise</h3>
-          </div>
-
-          <ol class="timeline-list">
-            <li class="timeline-item">
-              <h4 class="h4 timeline-item-title">Sertifikat</h4>
-              <p class="timeline-text" align="justify">
-                •	Sertifikat Pelatihan Kerja LPK Mediatama Web Indonesia x Dinas Kemnaker Web Programming.<br>
-                •	Sertifikat Microsoft Word Administrasi Perkantoran.<br>
-                •	Sertifikat Kompetensi Keahlian Teknik Komputer dan Jaringan.<br>
-              </p>
-            </li>
-          </ol>
-        </section> -->
-
-        <section class="skill">
-          <div class="section-head">
-            <div class="icon-box">
-              <ion-icon name="language-outline"></ion-icon>
-            </div>
-            <h3 class="h3 skills-title">Language</h3>
-          </div>
-          <ul class="skill-grid">
-            <li class="skills-item skill-card">
-              <div class="skill-card-head">
-                <div class="skill-icon"><ion-icon name="chatbubble-ellipses-outline" aria-hidden="true"></ion-icon></div>
-                <h5 class="h5">Bahasa Indonesia</h5>
-              </div>
-              <div class="skill-level">
-                <div class="skill-progress-bg">
-                  <div class="skill-progress-fill" style="width: 100%;"></div>
-                </div>
-                <data value="100">100%</data>
-              </div>
-            </li>
-
-            <li class="skills-item skill-card">
-              <div class="skill-card-head">
-                <div class="skill-icon"><ion-icon name="chatbubble-ellipses-outline" aria-hidden="true"></ion-icon></div>
-                <h5 class="h5">English</h5>
-              </div>
-              <div class="skill-level">
-                <div class="skill-progress-bg">
-                  <div class="skill-progress-fill" style="width: 90%;"></div>
-                </div>
-                <data value="90">90%</data>
-              </div>
-            </li>
-          </ul>
-        </section>
-
-        <section class="skill">
-          <div class="section-head">
-            <div class="icon-box">
-              <ion-icon name="construct-outline"></ion-icon>
-            </div>
-            <h3 class="h3 skills-title">My skills</h3>
-          </div>
-          <ul class="skill-grid">
-            <li class="skills-item skill-card">
-              <div class="skill-card-head">
-                <div class="skill-icon"><ion-icon name="server-outline" aria-hidden="true"></ion-icon></div>
-                <h5 class="h5">Backend</h5>
-              </div>
-              <ul class="skill-tags">
-                <li>PHP (Native, CodeIgniter, Laravel)</li>
-                <li>Node Js</li>
-                <li>TypeScript</li>
-                <li>Java (Spring Boot)</li>
-                <li>Golang (Gin Framework)</li>
-              </ul>
-              <div class="skill-level">
-                <div class="skill-progress-bg">
-                  <div class="skill-progress-fill" style="width: 99%;"></div>
-                </div>
-                <data value="99">99%</data>
-              </div>
-            </li>
-
-            <li class="skills-item skill-card">
-              <div class="skill-card-head">
-                <div class="skill-icon"><ion-icon name="browsers-outline" aria-hidden="true"></ion-icon></div>
-                <h5 class="h5">Frontend</h5>
-              </div>
-              <ul class="skill-tags">
-                <li>Angular JS</li>
-                <li>Vue JS</li>
-                <li>Bootstrap</li>
-                <li>Tailwind CSS</li>
-                <li>AJAX</li>
-              </ul>
-              <div class="skill-level">
-                <div class="skill-progress-bg">
-                  <div class="skill-progress-fill" style="width: 95%;"></div>
-                </div>
-                <data value="95">95%</data>
-              </div>
-            </li>
-
-            <li class="skills-item skill-card">
-              <div class="skill-card-head">
-                <div class="skill-icon"><ion-icon name="layers-outline" aria-hidden="true"></ion-icon></div>
-                <h5 class="h5">Database</h5>
-              </div>
-              <ul class="skill-tags">
-                <li>MySQL</li>
-                <li>PostgreSQL</li>
-                <li>Query SQL</li>
-                <li>Database Design</li>
-                <li>Relationships between tables</li>
-              </ul>
-              <div class="skill-level">
-                <div class="skill-progress-bg">
-                  <div class="skill-progress-fill" style="width: 100%;"></div>
-                </div>
-                <data value="100">100%</data>
-              </div>
-            </li>
-
-            <li class="skills-item skill-card">
-              <div class="skill-card-head">
-                <div class="skill-icon"><ion-icon name="key-outline" aria-hidden="true"></ion-icon></div>
-                <h5 class="h5">API &amp; Authentication</h5>
-              </div>
-              <ul class="skill-tags">
-                <li>RESTful API</li>
-                <li>JWT (JSON Web Token)</li>
-                <li>Postman</li>
-              </ul>
-              <div class="skill-level">
-                <div class="skill-progress-bg">
-                  <div class="skill-progress-fill" style="width: 100%;"></div>
-                </div>
-                <data value="100">100%</data>
-              </div>
-            </li>
-
-            <li class="skills-item skill-card">
-              <div class="skill-card-head">
-                <div class="skill-icon"><ion-icon name="git-branch-outline" aria-hidden="true"></ion-icon></div>
-                <h5 class="h5">Version Control &amp; Collaboration</h5>
-              </div>
-              <ul class="skill-tags">
-                <li>Git</li>
-                <li>GitHub</li>
-                <li>GitLab</li>
-              </ul>
-              <div class="skill-level">
-                <div class="skill-progress-bg">
-                  <div class="skill-progress-fill" style="width: 100%;"></div>
-                </div>
-                <data value="100">100%</data>
-              </div>
-            </li>
-
-            <li class="skills-item skill-card">
-              <div class="skill-card-head">
-                <div class="skill-icon"><ion-icon name="construct-outline" aria-hidden="true"></ion-icon></div>
-                <h5 class="h5">Supporting Tools</h5>
-              </div>
-              <ul class="skill-tags">
-                <li>Postman</li>
-                <li>Visual Studio Code</li>
-                <li>Power BI</li>
-                <li>Looker Studio</li>
-              </ul>
-              <div class="skill-level">
-                <div class="skill-progress-bg">
-                  <div class="skill-progress-fill" style="width: 100%;"></div>
-                </div>
-                <data value="100">100%</data>
-              </div>
-            </li>
-
-            <li class="skills-item skill-card">
-              <div class="skill-card-head">
-                <div class="skill-icon"><ion-icon name="cloud-upload-outline" aria-hidden="true"></ion-icon></div>
-                <h5 class="h5">DevOps &amp; Deployment</h5>
-              </div>
-              <ul class="skill-tags">
-                <li>Docker</li>
-                <li>CPanel</li>
-                <li>FTP</li>
-                <li>VPS Deployment</li>
-                <li>Shared Hosting</li>
-              </ul>
-              <div class="skill-level">
-                <div class="skill-progress-bg">
-                  <div class="skill-progress-fill" style="width: 100%;"></div>
-                </div>
-                <data value="100">100%</data>
-              </div>
-            </li>
-
-            <li class="skills-item skill-card">
-              <div class="skill-card-head">
-                <div class="skill-icon"><ion-icon name="document-text-outline" aria-hidden="true"></ion-icon></div>
-                <h5 class="h5">Microsoft Office</h5>
-              </div>
-              <ul class="skill-tags">
-                <li>Word</li>
-                <li>Excel</li>
-                <li>PowerPoint</li>
-              </ul>
-              <div class="skill-level">
-                <div class="skill-progress-bg">
-                  <div class="skill-progress-fill" style="width: 100%;"></div>
-                </div>
-                <data value="100">100%</data>
-              </div>
-            </li>
-
-            <li class="skills-item skill-card">
-              <div class="skill-card-head">
-                <div class="skill-icon"><ion-icon name="color-palette-outline" aria-hidden="true"></ion-icon></div>
-                <h5 class="h5">Design &amp; UI/UX</h5>
-              </div>
-              <ul class="skill-tags">
-                <li>CorelDRAW X7</li>
-                <li>Figma</li>
-                <li>Canva</li>
-              </ul>
-              <div class="skill-level">
-                <div class="skill-progress-bg">
-                  <div class="skill-progress-fill" style="width: 90%;"></div>
-                </div>
-                <data value="90">90%</data>
-              </div>
-            </li>
-
-            <li class="skills-item skill-card">
-              <div class="skill-card-head">
-                <div class="skill-icon"><ion-icon name="wifi-outline" aria-hidden="true"></ion-icon></div>
-                <h5 class="h5">Networking &amp; Infrastructure</h5>
-              </div>
-              <p class="skill-detail">Installation, configuration, and troubleshooting of LAN and Wi-Fi networks, including basic cabling and network device management.</p>
-              <div class="skill-level">
-                <div class="skill-progress-bg">
-                  <div class="skill-progress-fill" style="width: 90%;"></div>
-                </div>
-                <data value="90">90%</data>
-              </div>
-            </li>
-
-            <li class="skills-item skill-card">
-              <div class="skill-card-head">
-                <div class="skill-icon"><ion-icon name="hardware-chip-outline" aria-hidden="true"></ion-icon></div>
-                <h5 class="h5">Hardware &amp; IT Support</h5>
-              </div>
-              <p class="skill-detail">Computer and printer troubleshooting, operating system reinstallation, and hardware maintenance to ensure seamless daily business operations.</p>
-              <div class="skill-level">
-                <div class="skill-progress-bg">
-                  <div class="skill-progress-fill" style="width: 90%;"></div>
-                </div>
-                <data value="90">90%</data>
-              </div>
-            </li>
-          </ul>
-        </section>
+        <!-- Isi diambil dari tab "resume" dan "skills" di spreadsheet -->
+        <div id="resumeTimeline"></div>
+        <div id="resumeSkills"></div>
       </article>
       <!-- # END RESUME -->
 
@@ -959,19 +360,7 @@
         </header>
 
         <section class="projects">
-          <ul class="filter-list">
-            <li class="filter-item">
-              <button class="active" data-filter-btn data-filter-value="all"><span class="filter-label">All</span><span class="filter-count" data-count-for="all">12</span></button>
-            </li>
-
-            <li class="filter-item">
-              <button data-filter-btn data-filter-value="laravel"><span class="filter-label">Laravel</span><span class="filter-count" data-count-for="laravel">8</span></button>
-            </li>
-
-            <li class="filter-item">
-              <button data-filter-btn data-filter-value="php native"><span class="filter-label">PHP Native</span><span class="filter-count" data-count-for="php native">4</span></button>
-            </li>
-          </ul>
+          <ul class="filter-list" id="filterList"></ul>
 
           <div class="filter-select-box">
             <button class="filter-select" data-select>
@@ -981,242 +370,11 @@
               </div>
             </button>
 
-            <ul class="select-list">
-              <li class="select-item">
-                <button data-select-item data-filter-value="all">All</button>
-              </li>
-              
-              <li class="select-item">
-                <button data-select-item data-filter-value="laravel">Laravel</button>
-              </li>
-
-              <li class="select-item">
-                <button data-select-item data-filter-value="php native">PHP Native</button>
-              </li>
-            </ul>
+            <ul class="select-list" id="selectList"></ul>
           </div>
 
-          <ul class="project-list">
-            <li class="project-item active" data-filter-item data-category="php native"
-              data-title="Website BPVP Padang Kemnaker (PHP Native dan Bootstrap)"
-              data-category-label="PHP Native"
-              data-imgs="./assets/images/bpvp-padang.jpeg"
-              data-desc="Website resmi BPVP Padang Kemnaker yang dibangun menggunakan PHP Native dan Bootstrap.">
-              <a>
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-                  <img src="./assets/images/bpvp-padang.jpeg" alt="finance" loading="lazy">
-                </figure>
-                <h3 class="project-title">Website BPVP Padang Kemnaker (PHP Native dan Bootstrap)</h3>
-                <div class="project-foot">
-                  <p class="project-category">PHP Native</p>
-                  <span class="project-more">View details <ion-icon name="arrow-forward-outline" aria-hidden="true"></ion-icon></span>
-                </div>
-              </a>
-            </li>
-
-            <li class="project-item active" data-filter-item data-category="laravel"
-              data-title="Website Hilirisasi-Riset Universitas Andalas (Laravel dan Tailwind)"
-              data-category-label="PHP (Laravel)"
-              data-imgs="./assets/images/unand-hilirisasi.jpeg"
-              data-desc="Website resmi Hilirisasi-Riset Universitas Andalas yang dibangun menggunakan Laravel dan Tailwind.">
-              <a>
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-                  <img src="./assets/images/unand-hilirisasi.jpeg" alt="Website Hilirisasi-Riset Universitas Andalas (Laravel dan Tailwind)" loading="lazy">
-                </figure>
-                <h3 class="project-title">Website Hilirisasi-Riset Universitas Andalas (Laravel dan Tailwind)</h3>
-                <div class="project-foot">
-                  <p class="project-category">PHP (Laravel)</p>
-                  <span class="project-more">View details <ion-icon name="arrow-forward-outline" aria-hidden="true"></ion-icon></span>
-                </div>
-              </a>
-            </li>
-
-            <li class="project-item active" data-filter-item data-category="laravel"
-                data-title="Website Politeknik ATI Padang (Laravel dan Rest API)"
-                data-category-label="PHP (Laravel)"
-                data-imgs="./assets/images/poltek-ati-padang.webp"
-                data-desc="Website resmi Politeknik ATI Padang yang dibangun menggunakan Laravel dan Rest API.">
-              <a>
-                <figure class="project-img">
-                  <div class="project-item-icon-box"><ion-icon name="eye-outline"></ion-icon></div>
-                  <img src="./assets/images/poltek-ati-padang.webp" alt="Website Politeknik ATI Padang (Laravel dan Rest API)" loading="lazy">
-                </figure>
-                <h3 class="project-title">Website Politeknik ATI Padang (Laravel dan Rest API)</h3>
-                <div class="project-foot">
-                  <p class="project-category">PHP (Laravel)</p>
-                  <span class="project-more">View details <ion-icon name="arrow-forward-outline" aria-hidden="true"></ion-icon></span>
-                </div>
-              </a>
-            </li>
-
-            <li class="project-item active" data-filter-item data-category="laravel"
-                data-title="Website Penilaian Siswa Universitas Negeri Padang (Laravel)"
-                data-category-label="PHP (Laravel)"
-                data-imgs="./assets/images/penilaian.jpeg"
-                data-desc="Sistem penilaian siswa untuk Universitas Negeri Padang berbasis Laravel.">
-              <a>
-                <figure class="project-img">
-                  <div class="project-item-icon-box"><ion-icon name="eye-outline"></ion-icon></div>
-                  <img src="./assets/images/penilaian.jpeg" alt="Website Penilaian Siswa Universitas Negeri Padang (Laravel)" loading="lazy">
-                </figure>
-                <h3 class="project-title">Website Penilaian Siswa Universitas Negeri Padang (Laravel)</h3>
-                <div class="project-foot">
-                  <p class="project-category">PHP (Laravel)</p>
-                  <span class="project-more">View details <ion-icon name="arrow-forward-outline" aria-hidden="true"></ion-icon></span>
-                </div>
-              </a>
-            </li>
-
-            <li class="project-item active" data-filter-item data-category="laravel"
-                data-title="Website Arsip dan Buku Tamu SMKN 2 Padang (Laravel)"
-                data-category-label="PHP (Laravel)"
-                data-imgs="./assets/images/smkn2-arsip-buku-tamu.webp"
-                data-desc="Sistem arsip digital dan buku tamu online untuk SMKN 2 Padang berbasis Laravel.">
-              <a>
-                <figure class="project-img">
-                  <div class="project-item-icon-box"><ion-icon name="eye-outline"></ion-icon></div>
-                  <img src="./assets/images/smkn2-arsip-buku-tamu.webp" alt="Website Arsip dan Buku Tamu SMKN 2 Padang (Laravel)" loading="lazy">
-                </figure>
-                <h3 class="project-title">Website Arsip dan Buku Tamu SMKN 2 Padang (Laravel)</h3>
-                <div class="project-foot">
-                  <p class="project-category">PHP (Laravel)</p>
-                  <span class="project-more">View details <ion-icon name="arrow-forward-outline" aria-hidden="true"></ion-icon></span>
-                </div>
-              </a>
-            </li>
-
-            <li class="project-item active" data-filter-item data-category="laravel"
-                data-title="Website Fakultas Ekonomi Bisnis Islam UIN Imam Bonjol (Laravel dan Tailwind)"
-                data-category-label="PHP (Laravel)"
-                data-imgs="./assets/images/febi-uin-imam-bonjol.jpeg"
-                data-desc="Website resmi Fakultas Ekonomi Bisnis Islam UIN Imam Bonjol Padang menggunakan Laravel dan Tailwind CSS.">
-              <a>
-                <figure class="project-img">
-                  <div class="project-item-icon-box"><ion-icon name="eye-outline"></ion-icon></div>
-                  <img src="./assets/images/febi-uin-imam-bonjol.jpeg" alt="Website Fakultas Ekonomi Bisnis Islam UIN Imam Bonjol (Laravel dan Tailwind)" loading="lazy">
-                </figure>
-                <h3 class="project-title">Website Fakultas Ekonomi Bisnis Islam Universitas Islam Negeri Imam Bonjol (Laravel dan Tailwind)</h3>
-                <div class="project-foot">
-                  <p class="project-category">PHP (Laravel)</p>
-                  <span class="project-more">View details <ion-icon name="arrow-forward-outline" aria-hidden="true"></ion-icon></span>
-                </div>
-              </a>
-            </li>
-
-            <li class="project-item active" data-filter-item data-category="laravel"
-                data-title="Website Dinas Pendidikan dan Kebudayaan Kabupaten Tanah Datar (Laravel dan Tailwind)"
-                data-category-label="PHP (Laravel)"
-                data-imgs="./assets/images/disdik-tanah-datar.webp"
-                data-desc="Website resmi Dinas Pendidikan dan Kebudayaan Kabupaten Tanah Datar dibangun dengan Laravel dan Tailwind CSS.">
-              <a>
-                <figure class="project-img">
-                  <div class="project-item-icon-box"><ion-icon name="eye-outline"></ion-icon></div>
-                  <img src="./assets/images/disdik-tanah-datar.webp" alt="Website Dinas Pendidikan dan Kebudayaan Kabupaten Tanah Datar (Laravel dan Tailwind)" loading="lazy">
-                </figure>
-                <h3 class="project-title">Website Dinas Pendidikan dan Kebudayaan Kabupaten Tanah Datar (Laravel dan Tailwind)</h3>
-                <div class="project-foot">
-                  <p class="project-category">PHP (Laravel)</p>
-                  <span class="project-more">View details <ion-icon name="arrow-forward-outline" aria-hidden="true"></ion-icon></span>
-                </div>
-              </a>
-            </li>
-
-            <li class="project-item active" data-filter-item data-category="laravel"
-                data-title="Website dan Aplikasi Android Tagihan Sales PT. Marijaya (Laravel dan Rest API)"
-                data-category-label="PHP (Laravel)"
-                data-imgs="./assets/images/marijaya.jpeg"
-                data-desc="Sistem tagihan sales berbasis web dan Android untuk PT. Marijaya menggunakan Laravel dan Rest API.">
-              <a>
-                <figure class="project-img">
-                  <div class="project-item-icon-box"><ion-icon name="eye-outline"></ion-icon></div>
-                  <img src="./assets/images/marijaya.jpeg" alt="Website dan Aplikasi Android Tagihan Sales PT. Marijaya (Laravel dan Rest API)" loading="lazy">
-                </figure>
-                <h3 class="project-title">Website dan Aplikasi Android Tagihan Sales PT. Marijaya (Laravel dan Rest API)</h3>
-                <div class="project-foot">
-                  <p class="project-category">PHP (Laravel)</p>
-                  <span class="project-more">View details <ion-icon name="arrow-forward-outline" aria-hidden="true"></ion-icon></span>
-                </div>
-              </a>
-            </li>
-
-            <li class="project-item active" data-filter-item data-category="laravel"
-                data-title="Website Rental Mobil Online (Laravel dan Bootstrap)"
-                data-category-label="PHP (Laravel)"
-                data-imgs="./assets/images/rental-mobil.webp"
-                data-desc="Sistem rental mobil online berbasis web menggunakan Laravel dan Bootstrap.">
-              <a>
-                <figure class="project-img">
-                  <div class="project-item-icon-box"><ion-icon name="eye-outline"></ion-icon></div>
-                  <img src="./assets/images/rental-mobil.webp" alt="Website Rental Mobil Online (Laravel dan Bootstrap)" loading="lazy">
-                </figure>
-                <h3 class="project-title">Website Rental Mobil Online (Laravel dan Bootstrap)</h3>
-                <div class="project-foot">
-                  <p class="project-category">PHP (Laravel)</p>
-                  <span class="project-more">View details <ion-icon name="arrow-forward-outline" aria-hidden="true"></ion-icon></span>
-                </div>
-              </a>
-            </li>
-
-            <li class="project-item active" data-filter-item data-category="php native"
-                data-title="Merancang Website Baznas Kota Padang (PHP Native dan Bootstrap)"
-                data-category-label="PHP Native"
-                data-imgs="./assets/images/Web Baznas Kota Padang.PNG"
-                data-desc="Website resmi Baznas Kota Padang dirancang menggunakan PHP Native dan Bootstrap.">
-              <a>
-                <figure class="project-img">
-                  <div class="project-item-icon-box"><ion-icon name="eye-outline"></ion-icon></div>
-                  <img src="./assets/images/Web Baznas Kota Padang.PNG" alt="Merancang Website Baznas Kota Padang (PHP Native dan Bootstrap)" loading="lazy">
-                </figure>
-                <h3 class="project-title">Merancang Website Baznas Kota Padang (PHP Native dan Bootstrap)</h3>
-                <div class="project-foot">
-                  <p class="project-category">PHP Native</p>
-                  <span class="project-more">View details <ion-icon name="arrow-forward-outline" aria-hidden="true"></ion-icon></span>
-                </div>
-              </a>
-            </li>
-
-            <li class="project-item active" data-filter-item data-category="php native"
-                data-title="Merancang Website Praktek Dokter (PHP Native & AJAX)"
-                data-category-label="PHP Native"
-                data-imgs="./assets/images/Website Praktek Dokter.PNG"
-                data-desc="Sistem manajemen praktek dokter berbasis web menggunakan PHP Native dan AJAX.">
-              <a>
-                <figure class="project-img">
-                  <div class="project-item-icon-box"><ion-icon name="eye-outline"></ion-icon></div>
-                  <img src="./assets/images/Website Praktek Dokter.PNG" alt="Merancang Website Praktek Dokter (PHP Native & AJAX)" loading="lazy">
-                </figure>
-                <h3 class="project-title">Merancang Website Praktek Dokter (PHP Native & AJAX)</h3>
-                <div class="project-foot">
-                  <p class="project-category">PHP Native</p>
-                  <span class="project-more">View details <ion-icon name="arrow-forward-outline" aria-hidden="true"></ion-icon></span>
-                </div>
-              </a>
-            </li>
-
-            <li class="project-item active" data-filter-item data-category="php native"
-                data-title="Merancang Website Penjualan Obat untuk Apotek (PHP Native & AJAX)"
-                data-category-label="PHP Native"
-                data-imgs="./assets/images/p_apotek.jpeg"
-                data-desc="Sistem penjualan obat untuk apotek berbasis web menggunakan PHP Native dan AJAX.">
-              <a>
-                <figure class="project-img">
-                  <div class="project-item-icon-box"><ion-icon name="eye-outline"></ion-icon></div>
-                  <img src="./assets/images/p_apotek.jpeg" alt="Merancang Website Penjualan Obat untuk Apotek (PHP Native & AJAX)" loading="lazy">
-                </figure>
-                <h3 class="project-title">Merancang Website Penjualan Obat untuk Apotek (PHP Native & AJAX)</h3>
-                <div class="project-foot">
-                  <p class="project-category">PHP Native</p>
-                  <span class="project-more">View details <ion-icon name="arrow-forward-outline" aria-hidden="true"></ion-icon></span>
-                </div>
-              </a>
-            </li>
-          </ul>
+          <!-- Kartu project diambil dari tab "projects" di spreadsheet -->
+          <ul class="project-list" id="projectList"></ul>
         </section>
       </article>
       <!-- # END PROJECT -->
@@ -1227,76 +385,7 @@
           <h2 class="h2 article-title">Certificate</h2>
         </header>
         <section class="blog-posts">
-          <ul class="blog-posts-list">
-            <li class="blog-post-item" data-title="Sertifikat Pelatihan Kerja Web Programming" data-category-label="LPK Mediatama Web Indonesia" data-imgs="./assets/images/1693492367652.jpg" data-desc="Certificate issued by LPK Mediatama Web Indonesia in 2023.">
-              <a>
-                <figure class="blog-banner-box">
-                  <img src="./assets/images/1693492367652.jpg" alt="Sertifikat Pelatihan Kerja Web Programming" loading="lazy">
-                </figure>
-                <div class="blog-content">
-                  <div class="blog-meta">
-                    <p class="blog-category">LPK Mediatama Web Indonesia</p>
-                    <span class="dot"></span>
-                    <time datetime="2023">2023</time>
-                  </div>
-                  <h3 class="h4 blog-item-title">Sertifikat Pelatihan Kerja Web Programming</h3>
-                  <span class="cert-more">View certificate <ion-icon name="expand-outline" aria-hidden="true"></ion-icon></span>
-                </div>
-              </a>
-            </li>
-
-            <li class="blog-post-item" data-title="Sertifikat Microsoft Word Administrasi Perkantoran" data-category-label="L.A Academy" data-imgs="./assets/images/1696517363690.jpg" data-desc="Certificate issued by L.A Academy in 2023.">
-              <a>
-                <figure class="blog-banner-box">
-                  <img src="./assets/images/1696517363690.jpg" alt="Sertifikat Microsoft Word Administrasi Perkantoran" loading="lazy">
-                </figure>
-                <div class="blog-content">
-                  <div class="blog-meta">
-                    <p class="blog-category">L.A Academy</p>
-                    <span class="dot"></span>
-                    <time datetime="2023">2023</time>
-                  </div>
-                  <h3 class="h4 blog-item-title">Sertifikat Microsoft Word Administrasi Perkantoran</h3>
-                  <span class="cert-more">View certificate <ion-icon name="expand-outline" aria-hidden="true"></ion-icon></span>
-                </div>
-              </a>
-            </li>
-
-            <li class="blog-post-item" data-title="Sertifikat TOEFL ETS" data-category-label="IES Foundation Jakarta" data-imgs="./assets/images/1684662947.jpg" data-desc="Certificate issued by IES Foundation Jakarta in 2023.">
-              <a>
-                <figure class="blog-banner-box">
-                  <img src="./assets/images/1684662947.jpg" alt="Sertifikat TOEFL ETS" loading="lazy">
-                </figure>
-                <div class="blog-content">
-                  <div class="blog-meta">
-                    <p class="blog-category">IES Foundation Jakarta</p>
-                    <span class="dot"></span>
-                    <time datetime="2026">2026</time>
-                  </div>
-                  <h3 class="h4 blog-item-title">Sertifikat TOEFL ETS</h3>
-                  <span class="cert-more">View certificate <ion-icon name="expand-outline" aria-hidden="true"></ion-icon></span>
-                </div>
-              </a>
-            </li>
-
-            <li class="blog-post-item" data-title="Sertifikat Kompetensi Keahlian Teknik Komputer dan Jaringan" data-category-label="Universitas Negeri Padang" data-imgs="./assets/images/1684662947538.jpg" data-desc="Certificate issued by Universitas Negeri Padang in 2023.">
-              <a>
-                <figure class="blog-banner-box">
-                  <img src="./assets/images/1684662947538.jpg" alt="Sertifikat Kompetensi Keahlian Teknik Komputer dan Jaringan" loading="lazy">
-                </figure>
-                <div class="blog-content">
-                  <div class="blog-meta">
-                    <p class="blog-category">Universitas Negeri Padang</p>
-                    <span class="dot"></span>
-                    <time datetime="2023">2023</time>
-                  </div>
-                  <h3 class="h4 blog-item-title">Sertifikat Kompetensi Keahlian Teknik Komputer dan Jaringan</h3>
-                  <span class="cert-more">View certificate <ion-icon name="expand-outline" aria-hidden="true"></ion-icon></span>
-                </div>
-              </a>
-            </li>
-
-          </ul>
+          <ul class="blog-posts-list" id="certList"></ul>
         </section>
       </article>
       <!-- # END Certificate -->
@@ -1378,7 +467,9 @@
   </div>
 </div>
 
-<script src="./assets/js/script.js"></script>
+<!-- Data diambil dari spreadsheet; data-loader.js menjalankan script.js setelah halaman tersusun -->
+<script src="./assets/js/config.js"></script>
+<script src="./assets/js/data-loader.js"></script>
 <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
 <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
 
